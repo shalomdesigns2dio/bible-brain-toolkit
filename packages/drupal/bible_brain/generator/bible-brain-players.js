@@ -95,6 +95,20 @@
 		return /[\u0590-\u08FF\u0700-\u074F\u0780-\u07BF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(sample || '');
 	}
 
+	// Every audio and video element the players create is tracked, so only one plays at a time and a page can stop them all
+	// (for example before it replaces a player with another one).
+	var allMedia = [];
+	function trackMedia(m) {
+		allMedia.push(m);
+		m.addEventListener('play', function () {
+			allMedia.forEach(function (o) { if (o !== m && !o.paused) { try { o.pause(); } catch (e) { /* ignore */ } } });
+		});
+		return m;
+	}
+	function stopAll() {
+		allMedia.forEach(function (o) { try { o.pause(); } catch (e) { /* ignore */ } });
+	}
+
 	function attachSource(media, url) {
 		if (media._hls) { try { media._hls.destroy(); } catch (e) { /* ignore */ } media._hls = null; }
 		var isHls = /\.m3u8(\?|$)/i.test(url);
@@ -434,7 +448,7 @@
 
 			function buildListen(urls, f, tok) {
 				if (tok !== token) { return; }
-				lAudio = new Audio();
+				lAudio = trackMedia(new Audio());
 				lAudio.preload = 'none';
 				var ui = audioUI(lAudio);
 				var chk = h('input', { type: 'checkbox' });
@@ -536,7 +550,7 @@
 		/* Audio                                                             */
 		/* ================================================================ */
 		function AudioView() {
-			var audio = new Audio();
+			var audio = trackMedia(new Audio());
 			audio.preload = 'none';
 			var ui = audioUI(audio);
 			var token = 0, urls = [], qi = 0, retried = false, autoOn = true;
@@ -611,7 +625,7 @@
 		/* ================================================================ */
 		function VideoView() {
 			var clips = [], idx = -1, autoOn = true, retried = false;
-			var vid = h('video', { class: 'bbp-vid', controls: true, playsinline: true, preload: 'metadata' });
+			var vid = trackMedia(h('video', { class: 'bbp-vid', controls: true, playsinline: true, preload: 'metadata' }));
 			var nowEl = h('div', { class: 'bbp-now' });
 			var grid = h('div', { class: 'bbp-clips' });
 			var bookSel = h('select', { class: 'bbp-book', 'aria-label': tr('book') });
@@ -844,6 +858,6 @@
 		var nodes = document.querySelectorAll('.bbp[data-bbp], .bbp[data-type], .bbp-reader, .bbp-audio, .bbp-video');
 		Array.prototype.forEach.call(nodes, mount);
 	}
-	window.BBPlayers = { mount: mount, boot: boot, locales: Object.keys(LOCALES) };
+	window.BBPlayers = { mount: mount, boot: boot, stopAll: stopAll, locales: Object.keys(LOCALES) };
 	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();

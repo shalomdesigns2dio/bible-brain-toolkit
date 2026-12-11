@@ -10,6 +10,7 @@ Hosted and published by Shalom Design S2dio (SDS): website <https://www.shalomde
 First public repository release.
 
 ### Changed
+- Players: only one audio or video plays at a time, and changing the language on the demo page stops the previous player (before, the replaced audio kept playing). New `BBPlayers.stopAll()` for pages that swap players.
 - Credits: developer and AI-assistance statement, and links to Bible Brain and Faith Comes By Hearing in the README, About page, demo website, notices, plugin headers and in-app About text. Shalom Design S2dio (SDS) is named as developer and host, and the notice that this is an unofficial community project, not published or supported by Faith Comes By Hearing, is back in every place it appears.
 - Demo audio is now an audible computer-read voice with real verse timing (it was a very quiet tone).
 - GitHub Actions and test tools updated: setup-python 7, setup-node 7, upload-artifact 7, configure-pages 6, upload-pages-artifact 5, deploy-pages 5, Playwright 1.65.2 or newer. Dependabot now groups updates into one monthly pull request.

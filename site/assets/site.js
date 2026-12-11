@@ -44,6 +44,7 @@
 		} catch (e) { /* storage unavailable */ }
 	}
 	function mountAll() {
+		if (window.BBPlayers && window.BBPlayers.stopAll) { window.BBPlayers.stopAll(); }
 		clearShareParams();
 		put('hero-player', player('audio', { book: 'JHN', chapter: '3' }));
 		put('reader-player', player('reader', { book: 'JHN', chapter: '3' }));

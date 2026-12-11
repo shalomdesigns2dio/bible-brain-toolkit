@@ -83,6 +83,27 @@ class SiteTests(unittest.TestCase):
         p.click("#hero-player .bbp-play")
         p.wait_for_selector("#hero-player .bbp-play[data-state=pause]", timeout=8000)
 
+    def test_switching_language_stops_the_audio_and_only_one_plays_at_a_time(self):
+        p = self.page()
+        p.evaluate("(function () { window.__m = []; var o = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__m.push(this); return o.apply(this, arguments); }; })()")
+        self.ready(p)
+        p.click("#hero-player .bbp-play")
+        p.wait_for_selector("#hero-player .bbp-play[data-state=pause]", timeout=8000)
+        p.click("#reader-player .bbp-play")
+        p.wait_for_selector("#reader-player .bbp-play[data-state=pause]", timeout=8000)
+        self.assertEqual(p.evaluate("window.__m.filter(function (m) { return !m.paused; }).length"), 1)
+        p.click("#words button[lang=hi]")
+        p.wait_for_timeout(500)
+        self.assertEqual(p.evaluate("window.__m.filter(function (m) { return !m.paused; }).length"), 0)
+
+    def test_footer_about_text_is_identical_on_every_page(self):
+        texts = []
+        for path in ("", "generator.html"):
+            p = self.page(path)
+            texts.append(p.inner_text("footer"))
+            p.close()
+        self.assertEqual(texts[0], texts[1])
+
     def test_demo_audio_is_audible_speech_and_verses_follow_the_voice(self):
         """The audio must really play (clock advances, not muted) and the highlighted verse must follow the recorded timings."""
         ctx = self.browser.new_context(viewport={"width": 1280, "height": 900})
