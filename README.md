@@ -11,7 +11,7 @@ Put audio, video and text Scripture on any website in minutes, and let visitors 
 plain HTML pages, site builders, and your own desktop. One shared player, one small server-side proxy, and thin wrappers for each platform
 keep everything consistent and easy to maintain.
 
-> **Unofficial project.** Developed by **[Shalom Design S2dio (SDS)](https://www.shalomdesigns2dio.com/)**, with the help of AI tools (see [AI assistance](#ai-assistance)). This toolkit is community-built and is not published, endorsed or supported by Faith Comes By Hearing.
+> **Unofficial project.** Developed by **[Shalom Design S2dio (SDS)](https://www.shalomdesigns2dio.com/)** . This toolkit is community-built and is not published, endorsed or supported by Faith Comes By Hearing.
 > Scripture content is provided by [Bible Brain](https://www.faithcomesbyhearing.com/audio-bible-resources/bible-brain), a project of [Faith Comes By Hearing](https://www.faithcomesbyhearing.com/).
 > You need your own free API key, and you remain responsible for following the licence of every Bible version you display. See [NOTICE.md](NOTICE.md).
 
