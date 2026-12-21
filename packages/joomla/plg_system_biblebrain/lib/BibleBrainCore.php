@@ -11,11 +11,13 @@
 
 namespace BibleBrain;
 
+/** Error raised for any failure while talking to Bible Brain; carries the HTTP status to return to the browser. */
 class ApiException extends \Exception
 {
     /** @var int */
     public $status;
 
+    /** Create the error with a message and an HTTP status code (default 502, bad gateway). */
     public function __construct($message, $status = 502)
     {
         parent::__construct($message);
@@ -28,16 +30,19 @@ class FileCache
 {
     private $dir;
 
+    /** Use the given directory for cache files. */
     public function __construct($dir)
     {
         $this->dir = rtrim($dir, '/\\');
     }
 
+    /** Cache file for a key (name is a hash, so keys never touch the file system). */
     private function path($key)
     {
         return $this->dir . '/bbc_' . md5($key) . '.json';
     }
 
+    /** Return the cached value, or null when missing or expired. */
     public function get($key)
     {
         $file = $this->path($key);
@@ -56,6 +61,7 @@ class FileCache
         return $d['v'];
     }
 
+    /** Store a value for $ttl seconds. */
     public function set($key, $value, $ttl)
     {
         if (!is_dir($this->dir)) {
@@ -70,6 +76,7 @@ class FileCache
         }
     }
 
+    /** Delete every cache file. */
     public function flush()
     {
         $files = glob($this->dir . '/bbc_*.json');
@@ -84,6 +91,7 @@ class FileCache
 /** Fixed-window rate limiter on top of any cache with get()/set(). */
 class RateLimiter
 {
+    /** Count one request for $id and return false once the limit for the current window is used up. */
     public static function allow($cache, $id, $limit = 300, $window = 300)
     {
         if (!$cache || $limit <= 0) {
@@ -104,10 +112,12 @@ class RateLimiter
     }
 }
 
+/** The 66 books of the Protestant canon: ids, English names and chapter counts, used to build book lists when the API gives none. */
 class Canon
 {
     const DATA = 'GEN:Genesis:50;EXO:Exodus:40;LEV:Leviticus:27;NUM:Numbers:36;DEU:Deuteronomy:34;JOS:Joshua:24;JDG:Judges:21;RUT:Ruth:4;1SA:1 Samuel:31;2SA:2 Samuel:24;1KI:1 Kings:22;2KI:2 Kings:25;1CH:1 Chronicles:29;2CH:2 Chronicles:36;EZR:Ezra:10;NEH:Nehemiah:13;EST:Esther:10;JOB:Job:42;PSA:Psalms:150;PRO:Proverbs:31;ECC:Ecclesiastes:12;SNG:Song of Solomon:8;ISA:Isaiah:66;JER:Jeremiah:52;LAM:Lamentations:5;EZK:Ezekiel:48;DAN:Daniel:12;HOS:Hosea:14;JOL:Joel:3;AMO:Amos:9;OBA:Obadiah:1;JON:Jonah:4;MIC:Micah:7;NAM:Nahum:3;HAB:Habakkuk:3;ZEP:Zephaniah:3;HAG:Haggai:2;ZEC:Zechariah:14;MAL:Malachi:4;MAT:Matthew:28;MRK:Mark:16;LUK:Luke:24;JHN:John:21;ACT:Acts:28;ROM:Romans:16;1CO:1 Corinthians:16;2CO:2 Corinthians:13;GAL:Galatians:6;EPH:Ephesians:6;PHP:Philippians:4;COL:Colossians:4;1TH:1 Thessalonians:5;2TH:2 Thessalonians:3;1TI:1 Timothy:6;2TI:2 Timothy:4;TIT:Titus:3;PHM:Philemon:1;HEB:Hebrews:13;JAS:James:5;1PE:1 Peter:5;2PE:2 Peter:3;1JN:1 John:5;2JN:2 John:1;3JN:3 John:1;JUD:Jude:1;REV:Revelation:22';
 
+    /** All books as id => [name, chapters], in canon order. */
     public static function all()
     {
         $out = array();
@@ -118,6 +128,7 @@ class Canon
         return $out;
     }
 
+    /** English name of a book id (the id itself when unknown). */
     public static function name($id)
     {
         $all = self::all();
@@ -125,6 +136,7 @@ class Canon
         return isset($all[$id]) ? $all[$id][0] : $id;
     }
 
+    /** True for New Testament book ids. */
     public static function isNt($id)
     {
         $ids = array_keys(self::all());
@@ -133,6 +145,7 @@ class Canon
         return $pos !== false && $pos >= $nt;
     }
 
+    /** Books covered by a fileset size code (C, NT, OT and their partial forms). */
     public static function booksForSize($size)
     {
         $size = strtoupper((string) $size);
@@ -151,6 +164,7 @@ class Canon
     }
 }
 
+/** The proxy: validates the browser's request, calls Bible Brain with the secret key, reshapes the answer and caches it. */
 class Core
 {
     const BASE = 'https://4.dbt.io/api';
@@ -186,6 +200,7 @@ class Core
         $this->base = !empty($opts['base']) ? rtrim($opts['base'], '/') : self::BASE;
     }
 
+    /** Default HTTP GET using cURL, or file_get_contents when cURL is missing; hosts can replace it with their own client. */
     public static function defaultHttp($url)
     {
         if (function_exists('curl_init')) {
@@ -195,6 +210,9 @@ class Core
                 CURLOPT_TIMEOUT => 25,
                 CURLOPT_CONNECTTIMEOUT => 10,
                 CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_MAXREDIRS => 3,
+                CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+                CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
                 CURLOPT_HTTPHEADER => array('Accept: application/json'),
                 CURLOPT_USERAGENT => 'BibleBrainEmbed/1.0',
             ));
@@ -220,6 +238,7 @@ class Core
     /* Dispatcher used by every adapter                                   */
     /* ---------------------------------------------------------------- */
 
+    /** Route one proxy endpoint (countries, catalog, books, text, audio, timestamps, video, copyright) after validating its parameters. */
     public function handle($endpoint, array $q)
     {
         switch ($endpoint) {
@@ -267,16 +286,19 @@ class Core
         throw new ApiException('Unknown endpoint.', 404);
     }
 
+    /** Keep only letters, digits, dash and underscore, so values are safe to put into API paths. */
     private static function id($v, $max = 40)
     {
         return substr(preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $v), 0, $max);
     }
 
+    /** Read a query value as a scalar, or an empty string. */
     private static function arg(array $q, $k)
     {
         return (isset($q[$k]) && is_scalar($q[$k])) ? $q[$k] : '';
     }
 
+    /** Validate and return fileset, book and chapter from a request. */
     private function chapterArgs(array $q)
     {
         $fs = self::id(self::arg($q, 'fileset'));
@@ -292,6 +314,7 @@ class Core
     /* HTTP + pagination                                                  */
     /* ---------------------------------------------------------------- */
 
+    /** Call the Bible Brain API with the key, optionally caching the decoded answer for $ttl seconds. */
     public function request($path, array $params = array(), $ttl = 0)
     {
         if ($this->key === '') {
@@ -334,6 +357,7 @@ class Core
         return $data;
     }
 
+    /** Fetch every page of a list endpoint (up to $maxPages) and return the combined rows. */
     public function paged($path, array $params = array(), $maxPages = 80)
     {
         if (function_exists('set_time_limit')) {
@@ -367,6 +391,7 @@ class Core
         return $all;
     }
 
+    /** Return the cached value for a key, or compute it with $fn and cache it. */
     private function cached($key, $ttl, $fn)
     {
         if ($this->cache) {
@@ -386,6 +411,7 @@ class Core
     /* Countries and catalog                                              */
     /* ---------------------------------------------------------------- */
 
+    /** Countries that have Bible content, cached for a week. */
     private function epCountries()
     {
         $list = $this->cached('countries', 7 * 86400, function () {
@@ -424,6 +450,7 @@ class Core
         return array('countries' => $list);
     }
 
+    /** Human-readable label for a fileset size code (for example NT = New Testament). */
     private static function sizeLabel($size)
     {
         $map = array(
@@ -437,6 +464,7 @@ class Core
         return $size !== '' ? $size : 'Full set';
     }
 
+    /** Sort rank of a fileset size, so the most complete editions come first. */
     private static function sizeRank($size)
     {
         $rank = array('C' => 0, 'NT' => 1, 'OT' => 2, 'NTP' => 3, 'OTP' => 4, 'P' => 5, 'S' => 6);
@@ -444,6 +472,7 @@ class Core
         return isset($rank[$size]) ? $rank[$size] : 9;
     }
 
+    /** Fileset types that suit a media request (for example plain text before formatted text). */
     private static function acceptedTypes($media, array $have)
     {
         if ($media === 'text') {
@@ -464,6 +493,7 @@ class Core
         return $alt;
     }
 
+    /** Flatten the API's nested fileset lists into one list. */
     private static function collectFilesets($raw)
     {
         $flat = array();
@@ -495,6 +525,7 @@ class Core
         return $flat;
     }
 
+    /** Keep only the filesets that match the requested media type. */
     private static function filterFilesets($raw, $media)
     {
         $flat = self::collectFilesets($raw);
@@ -528,6 +559,7 @@ class Core
         return $out;
     }
 
+    /** Languages, versions and editions available in a country for text, audio or video. */
     public function catalog($country, $media)
     {
         return $this->cached('cat_' . $country . '_' . $media, $this->ttl, function () use ($country, $media) {
@@ -590,6 +622,7 @@ class Core
     /* Books and content                                                  */
     /* ---------------------------------------------------------------- */
 
+    /** Turn the API's book rows into a simple list of id, name and chapters. */
     private static function normalizeBooks($rows)
     {
         $books = array();
@@ -630,6 +663,7 @@ class Core
         return $books;
     }
 
+    /** Books and chapters of a fileset, with the built-in canon as a fallback. */
     public function books($fileset, $type, $asset, $bible, $size)
     {
         $books = array();
@@ -657,6 +691,7 @@ class Core
         return array('books' => $books);
     }
 
+    /** Verses of one chapter as plain data (verse number and text). */
     public function text($fileset, $book, $chapter, $type)
     {
         $r = $this->request('/bibles/filesets/' . rawurlencode($fileset) . '/' . rawurlencode($book) . '/' . (int) $chapter, array('type' => $type), $this->ttl);
@@ -685,6 +720,7 @@ class Core
         return array('book_name' => $name !== '' ? $name : Canon::name($book), 'chapter' => (int) $chapter, 'verses' => $verses);
     }
 
+    /** Temporary, signed audio links for one chapter. */
     public function audio($fileset, $book, $chapter, $type, $asset)
     {
         $r = $this->request('/bibles/filesets/' . rawurlencode($fileset) . '/' . rawurlencode($book) . '/' . (int) $chapter, array('type' => $type, 'asset_id' => $asset), 300);
@@ -701,6 +737,7 @@ class Core
         return array('urls' => $urls);
     }
 
+    /** Clip list of a video fileset, with streaming links. */
     public function video($fileset, $asset)
     {
         $r = $this->request('/bibles/filesets/' . rawurlencode($fileset), array('type' => 'video_stream', 'asset_id' => $asset !== '' ? $asset : 'dbp-vid'), 300);
@@ -751,6 +788,7 @@ class Core
         return array('clips' => $clips);
     }
 
+    /** Verse start times for a chapter (used for verse highlighting); empty when the version has none. */
     public function timestamps($fileset, $book, $chapter)
     {
         try {
@@ -777,6 +815,7 @@ class Core
         return array('times' => $times);
     }
 
+    /** Copyright line of a Bible version. */
     public function copyright($bible)
     {
         $txt = '';

@@ -23,6 +23,7 @@ TARGETS = {
 
 
 def main():
+    """Copy each shared file to every place that needs it (or list differences with --check)."""
     check = "--check" in sys.argv
     stale = []
     for src, dests in TARGETS.items():

@@ -6,6 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def read(p):
+    """Read a text file relative to the repository root."""
     with open(os.path.join(ROOT, p), encoding="utf-8") as f:
         return f.read()
 

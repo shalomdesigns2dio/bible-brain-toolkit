@@ -10,6 +10,7 @@ FONT = next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 
 
 def run(args):
+    """Run ffmpeg and stop with its message on failure."""
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + args, capture_output=True, text=True)
     if r.returncode:
         sys.exit(r.stderr)
@@ -27,6 +28,7 @@ def verse_texts():
 
 
 def duration(path):
+    """Length of a media file in seconds (ffprobe)."""
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", path], capture_output=True, text=True)
     return float(r.stdout.strip())
 
@@ -59,6 +61,7 @@ def voices(tmp_dir_unused=None):
 
 
 def main():
+    """Generate the sample audio, verse timings and test-pattern video clips used by the demo site."""
     if not shutil.which("ffmpeg"):
         sys.exit("ffmpeg is required")
     os.makedirs(OUT, exist_ok=True)

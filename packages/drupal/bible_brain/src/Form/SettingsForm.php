@@ -8,16 +8,20 @@ use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 
+/** Settings form (Configuration > Content authoring > Bible Brain): API key, defaults, cache and options. */
 class SettingsForm extends ConfigFormBase {
 
+  /** The configuration object this form edits. */
   protected function getEditableConfigNames() {
     return ['bible_brain.settings'];
   }
 
+  /** Form id. */
   public function getFormId() {
     return 'bible_brain_settings';
   }
 
+  /** Build the settings form. */
   public function buildForm(array $form, FormStateInterface $form_state) {
     $c = $this->config('bible_brain.settings');
 
@@ -116,6 +120,7 @@ class SettingsForm extends ConfigFormBase {
     return parent::buildForm($form, $form_state);
   }
 
+  /** Save the settings; a changed key clears the cache. */
   public function submitForm(array &$form, FormStateInterface $form_state) {
     $config = $this->config('bible_brain.settings');
     $old_key = (string) $config->get('api_key');

@@ -61,6 +61,7 @@ Full guide: docs/website-hosting.md in the repository.
 
 
 def main():
+    """Build the site, copy it to dist/website/bible-brain-toolkit/ with server files, and zip it."""
     subprocess.check_call([sys.executable, os.path.join(ROOT, "scripts", "build_site.py")])
     if os.path.isdir(os.path.join(ROOT, "dist", "website")):
         shutil.rmtree(os.path.join(ROOT, "dist", "website"))

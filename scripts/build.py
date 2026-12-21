@@ -19,11 +19,13 @@ SKIP_FILES = {".DS_Store", "config.php"}
 
 
 def version():
+    """Read the release version from the VERSION file."""
     with open(os.path.join(ROOT, "VERSION"), encoding="utf-8") as f:
         return f.read().strip()
 
 
 def add_tree(z, src, arc_root):
+    """Add a folder to a ZIP under a given root name, skipping caches and build leftovers."""
     for base, dirs, files in os.walk(src):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
         rel_base = os.path.relpath(base, src)
@@ -38,6 +40,7 @@ def add_tree(z, src, arc_root):
 
 
 def main():
+    """Sync, bake translations, check versions, then write one ZIP per package into dist/."""
     for script in ("sync_shared.py", "build_locales.py", "check_versions.py"):
         args = [sys.executable, os.path.join(ROOT, "scripts", script)]
         if script != "check_versions.py":

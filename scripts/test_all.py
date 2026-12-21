@@ -11,6 +11,7 @@ results = []
 
 
 def step(name, cmd, cwd=ROOT, optional_tool=None):
+    """Run one check, print ok/FAIL/SKIP and remember failures."""
     if optional_tool and not shutil.which(optional_tool):
         print("SKIP  %s (%s not installed)" % (name, optional_tool))
         results.append((name, "skip"))
@@ -24,11 +25,13 @@ def step(name, cmd, cwd=ROOT, optional_tool=None):
 
 
 def files(pattern):
+    """List files by pattern, skipping build and dependency folders."""
     skip = (os.sep + "node_modules" + os.sep, os.sep + "dist" + os.sep, os.sep + ".git" + os.sep)
     return [f for f in glob.glob(os.path.join(ROOT, pattern), recursive=True) if not any(s in f for s in skip)]
 
 
 def main():
+    """Run all checks (sync, locales, versions, site, PHP lint, JS syntax, unit and browser tests)."""
     fast = "--fast" in sys.argv
     step("shared sources are copied into every package", [PY, "scripts/sync_shared.py", "--check"])
     step("translations are baked into the JS", [PY, "scripts/build_locales.py", "--check"])
@@ -50,6 +53,8 @@ def main():
         bad = [f for f in files("**/*.js") if subprocess.run(["node", "--check", f], capture_output=True).returncode != 0]
         print("%s  node --check on %d JS files" % ("ok  " if not bad else "FAIL", len(files("**/*.js"))))
         results.append(("js syntax", "fail" if bad else "ok"))
+    step("code reference is up to date", [PY, "scripts/build_code_reference.py", "--check"])
+    step("documentation checks", [PY, "-m", "unittest", "discover", "-s", "tests/docs"])
     step("downloader tests", [PY, "-m", "unittest", "discover", "-s", "tests/downloader"])
     step("proxy tests (real PHP)", [PY, "-m", "unittest", "discover", "-s", "tests/php"], optional_tool="php")
     if not fast:

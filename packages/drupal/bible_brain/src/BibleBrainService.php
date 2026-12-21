@@ -13,10 +13,12 @@ class BibleBrainService {
 
   protected static $counter = ['reader' => 0, 'audio' => 0, 'video' => 0];
 
+  /** The module's saved settings. */
   public static function config() {
     return \Drupal::config('bible_brain.settings');
   }
 
+  /** Create the shared proxy core with Drupal's HTTP client and cache, and the saved API key. */
   public static function core() {
     $c = self::config();
     $client = \Drupal::httpClient();
@@ -47,6 +49,7 @@ class BibleBrainService {
     return substr($url, 0, -strlen('countries'));
   }
 
+  /** Translated interface labels passed to the player. */
   public static function strings() {
     return [
       'country' => (string) t('Country'),
@@ -83,10 +86,12 @@ class BibleBrainService {
     ];
   }
 
+  /** Keep only safe id characters. */
   protected static function clean($value, $max) {
     return substr(preg_replace('/[^A-Za-z0-9_\-]/', '', (string) $value), 0, $max);
   }
 
+  /** Read a yes/no/default option as a boolean. */
   protected static function flag($value, $fallback) {
     if ($value === 'yes') {
       return TRUE;

@@ -35,7 +35,7 @@ from datetime import datetime
 
 try:
     import tkinter as tk
-    from tkinter import filedialog, messagebox, ttk
+    from tkinter import filedialog, ttk
 except Exception:  # headless environments (tests) can still import the logic below
     tk = None
 
@@ -80,12 +80,15 @@ SIZE_LABELS = {
 
 
 class ApiError(Exception):
+    """Failure reported by the API or the network; 'code' holds the HTTP status when there is one."""
     def __init__(self, message, code=0):
+        """Keep the message and the status code."""
         Exception.__init__(self, message)
         self.code = code
 
 
 class Cancelled(Exception):
+    """Raised inside a download when the person presses Cancel."""
     pass
 
 
@@ -94,11 +97,13 @@ class Cancelled(Exception):
 # --------------------------------------------------------------------------------------
 class BBApi:
     def __init__(self, key, base=None, timeout=45):
+        """Create a client for one API key."""
         self.key = (key or "").strip()
         self.base = (base or API_BASE).rstrip("/")
         self.timeout = timeout
 
     def get(self, path, params=None, retries=3):
+        """GET one API path with the key and version 4, retrying temporary failures; returns the decoded JSON."""
         q = {k: v for k, v in (params or {}).items() if v not in ("", None)}
         q["key"] = self.key
         q["v"] = 4
@@ -144,6 +149,7 @@ class BBApi:
         return rows
 
     def countries(self):
+        """Countries that have Bible content, as (code, name) pairs sorted by name."""
         out = []
         for c in self.paged("/countries"):
             codes = c.get("codes") or {}
@@ -153,6 +159,7 @@ class BBApi:
         return sorted(set(out), key=lambda x: x[1].lower())
 
     def bibles_for_country(self, code):
+        """All Bible versions available in a country."""
         return self.paged("/bibles", {"country": code})
 
 
@@ -179,6 +186,7 @@ def collect_filesets(raw):
 
 
 def group_languages(bibles):
+    """Group Bible versions by language."""
     langs = {}
     for b in bibles:
         if not isinstance(b, dict):
@@ -194,6 +202,7 @@ def group_languages(bibles):
 
 
 def bible_title(b):
+    """Best display title for a Bible version."""
     vname, name, abbr = (b.get("vname") or "").strip(), (b.get("name") or "").strip(), b.get("abbr") or ""
     title = vname or name or abbr
     if vname and name and vname.lower() != name.lower():
@@ -219,9 +228,11 @@ def build_rows(lang, wanted):
 
 
 def extract_files(items):
+    """Find every downloadable file link inside an API answer."""
     out, seen = [], set()
 
     def walk(x):
+        """Recursive search for http(s) links in nested lists and dictionaries."""
         if isinstance(x, dict):
             p = x.get("path") or x.get("url")
             if isinstance(p, str) and p.lower().startswith(("http://", "https://")):
@@ -241,10 +252,12 @@ def extract_files(items):
 
 
 def safe_name(s):
+    """Make a string safe to use as a file name."""
     return re.sub(r"[^A-Za-z0-9._-]+", "_", s or "").strip("._") or "file"
 
 
 def strip_tags(s):
+    """Remove HTML tags from text."""
     return re.sub(r"<[^>]+>", "", s or "")
 
 
@@ -253,13 +266,16 @@ def strip_tags(s):
 # --------------------------------------------------------------------------------------
 class ZipJob:
     def __init__(self, api, out_dir, progress, cancel):
+        """Prepare one download job."""
         self.api, self.out_dir, self.progress, self.cancel = api, out_dir, progress, cancel
 
     def check(self):
+        """Stop the job when Cancel was pressed."""
         if self.cancel.is_set():
             raise Cancelled()
 
     def run(self, fileset_id, ftype="", asset="", title="", abbr=""):
+        """Download a whole fileset into one ZIP file and return its path."""
         fileset_id = fileset_id.strip()
         if not re.match(r"^[A-Za-z0-9_\-]{3,40}$", fileset_id):
             raise ApiError("That does not look like a fileset ID.")
@@ -297,6 +313,7 @@ class ZipJob:
         return 0
 
     def _list_files(self, fid, ftype, asset):
+        """List a fileset's files, trying the download endpoint first and the fileset endpoint second."""
         attempts = [("/download/" + fid, {}), ("/bibles/filesets/" + fid, {"type": ftype, "asset_id": asset})]
         for path, params in attempts:
             self.check()
@@ -320,10 +337,14 @@ class ZipJob:
         return []
 
     def _download_files(self, zf, fid, files):
+        """Download each file into the ZIP, reporting progress."""
         used, n = set(), len(files)
         for i, url in enumerate(files):
             self.check()
-            name = os.path.basename(urllib.parse.urlparse(url).path) or "file_%d" % (i + 1)
+            name = os.path.basename(urllib.parse.urlparse(url).path)
+            name = re.sub(r'[\\/:*?"<>|\x00-\x1f]', "_", name)  # no separators or reserved characters (ZIP path safety on Windows)
+            if name.strip(".") == "":
+                name = "file_%d" % (i + 1)
             base, ext = os.path.splitext(name)
             k = 1
             while name in used:
@@ -339,6 +360,7 @@ class ZipJob:
         return n
 
     def _fetch(self, url):
+        """Download one URL with up to three attempts."""
         last = None
         for attempt in range(3):
             self.check()
@@ -352,6 +374,7 @@ class ZipJob:
         raise ApiError("Could not download a file: %s" % getattr(last, "reason", last))
 
     def _crawl_text(self, zf, fid, ftype):
+        """For text filesets, fetch every chapter and store it as a text file."""
         books = []
         try:
             r = self.api.get("/bibles/filesets/%s/books" % fid, {"type": ftype})
@@ -403,6 +426,7 @@ class ZipJob:
         return written
 
     def _add_info(self, zf, fid, ftype, title, abbr, count):
+        """Add an INFO.txt with the version name, copyright and file count."""
         copyright_text = ""
         if abbr:
             try:
@@ -430,7 +454,9 @@ ORANGE, ORANGE_HI, GREEN, RED, LINE = "#f7931e", "#ffab45", "#2fd89c", "#ff8a80"
 
 
 class App:
+    """The desktop window (Tkinter): key, country, language, version table, folder and progress."""
     def __init__(self, root):
+        """Build the window and start listening for messages from background threads."""
         self.root = root
         self.q = queue.Queue()
         self.cancel = threading.Event()
@@ -469,10 +495,12 @@ class App:
         self.root.option_add("*TCombobox*Listbox.selectForeground", "#1b1411")
 
     def _label(self, parent, text, color=FG, size=10, bold=False, wrap=0, **kw):
+        """Create a styled label."""
         return tk.Label(parent, text=text, bg=kw.pop("bg", BG), fg=color, justify="left", anchor="w", wraplength=wrap,
                         font=("Segoe UI", size, "bold" if bold else "normal"), **kw)
 
     def _button(self, parent, text, cmd, primary=True, small=False):
+        """Create a styled button."""
         b = tk.Button(parent, text=text, command=cmd, relief="flat", cursor="hand2", bd=0,
                       bg=ORANGE if primary else PANEL, fg="#1b1411" if primary else FG,
                       activebackground=ORANGE_HI if primary else LINE, activeforeground="#1b1411" if primary else FG,
@@ -613,12 +641,14 @@ class App:
             lab.grid(row=i // 4, column=i % 4, sticky="w", padx=(0, 18), pady=1)
 
     def _table_cols(self, parent, labels, header=False, widths=(32, 9, 16, 18, 10)):
+        """Lay out one table row of labels."""
         for i, t in enumerate(labels):
             tk.Label(parent, text=t, bg=BG if header else PANEL, fg=MUTED if header else FG, anchor="w", justify="left",
                      font=("Segoe UI", 9, "bold" if header else "normal"), width=widths[i],
                      wraplength=0 if header else (230 if i == 0 else 0)).grid(row=0, column=i, sticky="w", padx=4, pady=2)
 
     def _wheel(self, e):
+        """Scroll the table with the mouse wheel."""
         if getattr(e, "num", 0) == 4:
             self.canvas.yview_scroll(-2, "units")
         elif getattr(e, "num", 0) == 5:
@@ -631,6 +661,7 @@ class App:
         self.key_entry.config(show="" if self.show_var.get() else "*")
 
     def _load_config(self):
+        """Read the saved folder (and key, if remembered) from the config file."""
         try:
             with open(CONFIG_PATH, "r", encoding="utf-8") as f:
                 cfg = json.load(f)
@@ -643,6 +674,7 @@ class App:
             pass
 
     def _save_config(self):
+        """Save the folder, and the key only when 'remember' is ticked."""
         try:
             cfg = {"out": self.out_var.get()}
             if self.remember_var.get():
@@ -657,10 +689,12 @@ class App:
             pass
 
     def set_status(self, msg, kind="info"):
+        """Show a message in the status line (info, ok or error colours)."""
         self.status_var.set(msg)
         self.status_lbl.config(fg={"info": MUTED, "ok": GREEN, "err": RED}.get(kind, MUTED))
 
     def set_busy(self, busy):
+        """Disable the buttons while a task runs."""
         self.busy = busy
         state = "disabled" if busy else "normal"
         for b in [self.load_btn, self.manual_btn] + self.row_buttons:
@@ -675,11 +709,13 @@ class App:
             self.cancel_btn.pack_forget()
 
     def browse(self):
+        """Choose the download folder."""
         d = filedialog.askdirectory(initialdir=self.out_var.get() or os.path.expanduser("~"))
         if d:
             self.out_var.set(d)
 
     def open_folder(self):
+        """Open the download folder in the system file browser."""
         path = os.path.dirname(self.last_zip) if self.last_zip else self.out_var.get()
         try:
             if sys.platform.startswith("win"):
@@ -701,6 +737,7 @@ class App:
         return BBApi(key)
 
     def load_countries(self):
+        """Fetch the country list on a background thread."""
         api = self._api()
         if not api or self.busy:
             return
@@ -709,6 +746,7 @@ class App:
         self.info_var.set("")
 
         def work():
+            """Runs on a background thread so the window stays responsive; results return through the queue."""
             try:
                 self.q.put(("countries", api.countries()))
             except Exception as e:
@@ -717,6 +755,7 @@ class App:
         threading.Thread(target=work, daemon=True).start()
 
     def on_country(self):
+        """Fetch the Bible versions of the chosen country."""
         i = self.country_cb.current()
         api = self._api()
         if i < 0 or not api or self.busy:
@@ -729,6 +768,7 @@ class App:
         self.render_rows()
 
         def work():
+            """Runs on a background thread so the window stays responsive; results return through the queue."""
             try:
                 self.q.put(("bibles", (name, api.bibles_for_country(code))))
             except Exception as e:
@@ -737,6 +777,7 @@ class App:
         threading.Thread(target=work, daemon=True).start()
 
     def render_rows(self):
+        """Draw the version table for the chosen language."""
         for w in self.table.winfo_children():
             w.destroy()
         self.row_buttons = []
@@ -770,9 +811,11 @@ class App:
             self.set_busy(True)
 
     def download_row(self, row):
+        """Start downloading the version in a table row."""
         self._start_download(row["fileset"], row["type"], row["asset"], row["bible"], row["abbr"])
 
     def download_manual(self):
+        """Download a fileset whose id the person typed."""
         fid = self.manual_var.get().strip()
         if not fid:
             self.set_status("Type a fileset ID first.", "err")
@@ -780,6 +823,7 @@ class App:
         self._start_download(fid, "", "", fid, "")
 
     def _start_download(self, fid, ftype, asset, title, abbr):
+        """Start a download job on a background thread."""
         api = self._api()
         if not api or self.busy:
             return
@@ -793,6 +837,7 @@ class App:
         self.set_status("Starting ...")
 
         def work():
+            """Runs on a background thread so the window stays responsive; results return through the queue."""
             try:
                 job = ZipJob(api, out, lambda f, m: self.q.put(("progress", (f, m))), self.cancel)
                 self.q.put(("done", job.run(fid, ftype, asset, title, abbr)))
@@ -804,6 +849,7 @@ class App:
         threading.Thread(target=work, daemon=True).start()
 
     def cancel_job(self):
+        """Ask the running download to stop."""
         self.cancel.set()
         self.set_status("Cancelling ...")
 
@@ -818,6 +864,7 @@ class App:
         self.root.after(120, self._poll)
 
     def _handle(self, kind, payload):
+        """Handle one message from a background thread (countries, versions, progress, done, error)."""
         if kind == "countries":
             self.countries = payload
             self.country_cb["values"] = [n for _, n in payload]
@@ -898,6 +945,7 @@ def cli(argv):
             last = [""]
 
             def progress(frac, msg):
+                """Print progress to the error stream, once per new message."""
                 if msg != last[0]:
                     last[0] = msg
                     print("%3d%%  %s" % (int(frac * 100), msg), file=sys.stderr)
@@ -916,6 +964,7 @@ def cli(argv):
 
 
 def main():
+    """Entry point: command line mode when arguments are given, otherwise the window."""
     if len(sys.argv) > 1:
         sys.exit(cli(sys.argv[1:]))
     if tk is None:

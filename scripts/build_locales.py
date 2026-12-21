@@ -11,6 +11,7 @@ REQUIRED = "country language version recording book chapter loading error novers
 
 
 def build():
+    """Read shared/i18n/*.json and return the JavaScript text for the locale table."""
     locales = {}
     for path in sorted(glob.glob(os.path.join(ROOT, "shared", "i18n", "*.json"))):
         with open(path, encoding="utf-8") as f:
@@ -26,6 +27,7 @@ def build():
 
 
 def main():
+    """Rewrite the locale table inside shared/bible-brain-players.js (or only check it with --check)."""
     with open(JS, encoding="utf-8") as f:
         src = f.read()
     new = re.sub(r"\t/\*BBP_LOCALES_START\*/.*?/\*BBP_LOCALES_END\*/", lambda m: build(), src, flags=re.S)

@@ -36,27 +36,32 @@ VARIANTS = {
 
 
 def fail(msg):
+    """Print an error and stop."""
     print("error: " + msg, file=sys.stderr)
     sys.exit(1)
 
 
 def read(p):
+    """Read a text file."""
     with open(p, encoding="utf-8") as f:
         return f.read()
 
 
 def write(p, s):
+    """Write a text file with Unix line endings."""
     with open(p, "w", encoding="utf-8", newline="\n") as f:
         f.write(s)
 
 
 def replace_once(text, old, new, what):
+    """Replace a text that must exist, so a changed source file is noticed instead of silently skipped."""
     if text.count(old) < 1:
         fail("expected text not found while preparing the package (%s). The plugin code changed; update this script." % what)
     return text.replace(old, new)
 
 
 def prepare(args):
+    """Create the WordPress.org-ready plugin folder: rename, set author and header, add banner and icons, bundle hls.js."""
     v = VARIANTS[args.variant]
     slug, name = v["slug"], v["name"]
     out_root = os.path.join(ROOT, "dist", "wporg")
@@ -163,6 +168,7 @@ def prepare(args):
 
 
 def art(slug, out_dir, args):
+    """Draw the WordPress.org banner and icon images (needs Pillow)."""
     try:
         from PIL import Image, ImageDraw, ImageFont
     except ImportError:
@@ -172,6 +178,7 @@ def art(slug, out_dir, args):
     teal, ink, paper, maroon = (34, 94, 98), (24, 32, 34), (244, 247, 246), (122, 36, 48)
 
     def font(size, bold=True):
+        """Find a bold or regular font for the artwork."""
         for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",):
             if os.path.exists(p):
                 return ImageFont.truetype(p, size)
@@ -211,6 +218,7 @@ def art(slug, out_dir, args):
 
 
 def main():
+    """Command line entry point."""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--variant", choices=sorted(VARIANTS), default="official")
     ap.add_argument("--wp-user", required=True, help="your WordPress.org username (goes in Contributors)")

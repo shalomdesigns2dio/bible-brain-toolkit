@@ -13,6 +13,7 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class ApiController extends ControllerBase {
 
+  /** Route /bible-brain/api/{endpoint}: rate limit, call the shared core, return JSON (errors use the bbp_error shape). */
   public function handle($endpoint, Request $request) {
     try {
       $core = BibleBrainService::core();

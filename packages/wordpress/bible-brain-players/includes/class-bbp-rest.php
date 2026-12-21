@@ -11,10 +11,12 @@ class BBPlay_Rest {
 
 	const NS = 'bible-brain-players/v1';
 
+	/** Register the REST routes when WordPress starts its REST API. */
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
 	}
 
+	/** Define the public proxy routes (bible-brain-players/v1) and the two admin-only routes. */
 	public static function routes() {
 		$public = array(
 			'countries'  => 'countries',
@@ -63,6 +65,7 @@ class BBPlay_Rest {
 
 	/* ---------------- helpers ---------------- */
 
+	/** Rate limit per visitor address; returns a 429 error when the quota is used. */
 	private static function throttle() {
 		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
 		$k   = 'bbplay_rl_' . md5( $ip );
@@ -79,10 +82,12 @@ class BBPlay_Rest {
 		return true;
 	}
 
+	/** Read a request value and keep only safe id characters. */
 	private static function id( WP_REST_Request $r, $key, $max = 40 ) {
 		return substr( preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $r->get_param( $key ) ), 0, $max );
 	}
 
+	/** Run a handler behind the rate limit and turn failures into proper error responses. */
 	private static function guard( $cb ) {
 		$t = self::throttle();
 		if ( is_wp_error( $t ) ) {
@@ -92,12 +97,14 @@ class BBPlay_Rest {
 		return is_wp_error( $res ) ? $res : rest_ensure_response( $res );
 	}
 
+	/** Build a 400 'bad request' error. */
 	private static function bad( $msg ) {
 		return new WP_Error( 'bbp_bad_request', $msg, array( 'status' => 400 ) );
 	}
 
 	/* ---------------- handlers ---------------- */
 
+	/** GET /countries - countries that have content. */
 	public static function h_countries( WP_REST_Request $r ) {
 		return self::guard(
 			function () {
@@ -122,6 +129,7 @@ class BBPlay_Rest {
 		);
 	}
 
+	/** GET /catalog - languages and versions for a country and media type. */
 	public static function h_catalog( WP_REST_Request $r ) {
 		return self::guard(
 			function () use ( $r ) {
@@ -135,6 +143,7 @@ class BBPlay_Rest {
 		);
 	}
 
+	/** GET /books - books and chapters of a fileset. */
 	public static function h_books( WP_REST_Request $r ) {
 		return self::guard(
 			function () use ( $r ) {
@@ -147,6 +156,7 @@ class BBPlay_Rest {
 		);
 	}
 
+	/** Validate fileset, book and chapter. */
 	private static function chapter_args( WP_REST_Request $r ) {
 		$fileset = self::id( $r, 'fileset' );
 		$book    = strtoupper( self::id( $r, 'book', 4 ) );
@@ -157,6 +167,7 @@ class BBPlay_Rest {
 		return array( $fileset, $book, $chapter );
 	}
 
+	/** GET /text - verses of a chapter. */
 	public static function h_text( WP_REST_Request $r ) {
 		return self::guard(
 			function () use ( $r ) {
@@ -170,6 +181,7 @@ class BBPlay_Rest {
 		);
 	}
 
+	/** GET /audio - signed audio links. */
 	public static function h_audio( WP_REST_Request $r ) {
 		return self::guard(
 			function () use ( $r ) {
@@ -182,6 +194,7 @@ class BBPlay_Rest {
 		);
 	}
 
+	/** GET /timestamps - verse timings. */
 	public static function h_timestamps( WP_REST_Request $r ) {
 		return self::guard(
 			function () use ( $r ) {
@@ -194,6 +207,7 @@ class BBPlay_Rest {
 		);
 	}
 
+	/** GET /video - clip list. */
 	public static function h_video( WP_REST_Request $r ) {
 		return self::guard(
 			function () use ( $r ) {
@@ -206,6 +220,7 @@ class BBPlay_Rest {
 		);
 	}
 
+	/** GET /copyright - copyright line. */
 	public static function h_copyright( WP_REST_Request $r ) {
 		return self::guard(
 			function () use ( $r ) {
@@ -220,6 +235,7 @@ class BBPlay_Rest {
 
 	/* ---------------- admin only ---------------- */
 
+	/** Admin only: check that the saved API key works. */
 	public static function h_admin_test( WP_REST_Request $r ) {
 		if ( '' === BBPlay_API::key() ) {
 			return self::bad( __( 'Save your API key first, then test the connection.', 'bible-brain-players' ) );
@@ -237,6 +253,7 @@ class BBPlay_Rest {
 		);
 	}
 
+	/** Admin only: run a raw read-only API path for troubleshooting. */
 	public static function h_admin_raw( WP_REST_Request $r ) {
 		$path = (string) $r->get_param( 'path' );
 		if ( '' === $path || '/' !== $path[0] || false !== strpos( $path, '..' ) || ! preg_match( '#^/[A-Za-z0-9_\-/\.]*$#', $path ) ) {

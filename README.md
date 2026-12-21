@@ -11,7 +11,7 @@ Put audio, video and text Scripture on any website in minutes, and let visitors 
 plain HTML pages, site builders, and your own desktop. One shared player, one small server-side proxy, and thin wrappers for each platform
 keep everything consistent and easy to maintain.
 
-> **Unofficial project.** Developed by **[Shalom Design S2dio (SDS)](https://www.shalomdesigns2dio.com/)** . This toolkit is community-built and is not published, endorsed or supported by Faith Comes By Hearing.
+> **Unofficial project.** Developed by **[Shalom Design S2dio (SDS)](https://www.shalomdesigns2dio.com/)**, with the help of AI tools (see [AI assistance](#developer-and-ai-assistance)). This toolkit is community-built and is not published, endorsed or supported by Faith Comes By Hearing.
 > Scripture content is provided by [Bible Brain](https://www.faithcomesbyhearing.com/audio-bible-resources/bible-brain), a project of [Faith Comes By Hearing](https://www.faithcomesbyhearing.com/).
 > You need your own free API key, and you remain responsible for following the licence of every Bible version you display. See [NOTICE.md](NOTICE.md).
 
@@ -168,6 +168,20 @@ The same options work everywhere; only the syntax differs.
 | `lang` | Interface language (defaults to the page language) | `hi` |
 
 Full reference with the WordPress, Joomla, Drupal and HTML5 syntax: [docs/reference.md](docs/reference.md).
+
+## Documentation
+
+The documentation is organised in four layers and indexed in the [documentation hub](docs/README.md).
+
+| Layer | Start with |
+|---|---|
+| Formal standards | [Requirements](docs/specs/requirements.md), [Architecture description](docs/specs/architecture-description.md), [Test plan](docs/specs/test-plan.md), [Test report](docs/specs/test-report.md), [Standards map](docs/standards/standards-map.md) |
+| API and technical specifications | [OpenAPI 3.1](docs/api/openapi.yaml), [Proxy API](docs/api/proxy-api.md), [JavaScript API](docs/api/javascript-api.md) |
+| Information architecture and style | [Hub](docs/README.md), [Style guide](docs/style/documentation-style-guide.md), [Glossary](docs/style/glossary.md) |
+| Code-level practice | [Code reference](docs/api/code-reference.md), [Code conventions](docs/contributing/code-conventions.md), [Decision records](docs/adr/README.md) |
+
+The documentation is aligned with these standards in practice; it is not certified against them. Every function, method and class
+carries a one-line comment, and the code reference is generated from those comments.
 
 ## Development
 

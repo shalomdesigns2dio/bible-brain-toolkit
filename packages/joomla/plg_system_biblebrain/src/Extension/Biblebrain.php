@@ -31,6 +31,7 @@ final class Biblebrain extends CMSPlugin implements SubscriberInterface
 	/** @var array */
 	private $used = [];
 
+	/** Subscribe to the two Joomla events this plugin uses. */
 	public static function getSubscribedEvents(): array
 	{
 		return [
@@ -43,6 +44,7 @@ final class Biblebrain extends CMSPlugin implements SubscriberInterface
 	/* Data proxy                                                          */
 	/* ------------------------------------------------------------------ */
 
+	/** Answer proxy requests (index.php?bbapi=...) before Joomla renders a page. */
 	public function onAfterInitialise(): void
 	{
 		$app = $this->getApplication();
@@ -87,6 +89,7 @@ final class Biblebrain extends CMSPlugin implements SubscriberInterface
 		}
 	}
 
+	/** Send a JSON response and stop. */
 	private function sendJson($data, int $status = 200): void
 	{
 		http_response_code($status);
@@ -101,6 +104,7 @@ final class Biblebrain extends CMSPlugin implements SubscriberInterface
 	/* Tag replacement                                                     */
 	/* ------------------------------------------------------------------ */
 
+	/** Replace {bbp reader|audio|video ...} tags in the page with players and add the player script and styles once. */
 	public function onAfterRender(): void
 	{
 		$app = $this->getApplication();
@@ -135,6 +139,7 @@ final class Biblebrain extends CMSPlugin implements SubscriberInterface
 		$app->setBody($body);
 	}
 
+	/** Insert HTML before the last occurrence of a tag. */
 	private function insertBefore(string $html, string $needle, string $add): string
 	{
 		$pos = strripos($html, $needle);
@@ -146,6 +151,7 @@ final class Biblebrain extends CMSPlugin implements SubscriberInterface
 		return substr_replace($html, $add, $pos, 0);
 	}
 
+	/** Read key=value attributes from a tag, accepting straight and curly quotes. */
 	private function parseAttributes(string $raw): array
 	{
 		$raw = html_entity_decode($raw, ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -162,11 +168,13 @@ final class Biblebrain extends CMSPlugin implements SubscriberInterface
 		return $out;
 	}
 
+	/** Keep only safe id characters. */
 	private static function clean(string $value, int $max): string
 	{
 		return substr((string) preg_replace('/[^A-Za-z0-9_\-]/', '', $value), 0, $max);
 	}
 
+	/** Read a yes/no option as a boolean. */
 	private static function flag($value, bool $fallback): bool
 	{
 		if ($value === null || $value === '') {
@@ -176,6 +184,7 @@ final class Biblebrain extends CMSPlugin implements SubscriberInterface
 		return \in_array(strtolower((string) $value), ['1', 'yes', 'true', 'on'], true);
 	}
 
+	/** Build one player element from a {bbp ...} tag. */
 	public function renderTag(array $match): string
 	{
 		$type = strtolower($match[1]);

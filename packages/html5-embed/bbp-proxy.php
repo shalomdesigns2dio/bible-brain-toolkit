@@ -10,6 +10,7 @@
  * Needs PHP 7.4+ and the cURL extension (or allow_url_fopen). Make the cache/ folder writable.
  */
 
+// Settings: defaults first, overridden by environment variables and then by config.php.
 $config = array(
     'api_key'           => getenv('BIBLE_BRAIN_KEY') ? getenv('BIBLE_BRAIN_KEY') : '',
     'cache_hours'       => 12,
@@ -27,8 +28,10 @@ if (is_file(__DIR__ . '/config.php')) {
     }
 }
 
+// Load the shared proxy core (same code as the Drupal module and Joomla plugin).
 require_once __DIR__ . '/BibleBrainCore.php';
 
+// Send a JSON answer and stop. 'max-age' lets browsers cache catalog-type answers briefly.
 function bbp_send($data, $status = 200, $maxAge = 0)
 {
     http_response_code($status);
@@ -55,25 +58,31 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'OPTIONS
     exit;
 }
 
+// Which endpoint was asked for (letters only), and the file cache used for answers and the rate limit.
 $ep = isset($_GET['ep']) ? preg_replace('/[^a-z]/', '', strtolower((string) $_GET['ep'])) : '';
 $cache = new \BibleBrain\FileCache($config['cache_dir']);
 
+// 'status' reports that the proxy runs and whether a key is set, without calling Bible Brain.
 if ($ep === 'status') {
     bbp_send(array('ok' => true, 'key_set' => trim((string) $config['api_key']) !== '', 'php' => PHP_VERSION));
 }
+// 'flush' clears the cache; works only when a flush_token is configured and matches.
 if ($ep === 'flush' && isset($config['flush_token']) && $config['flush_token'] !== '' && isset($_GET['token']) && hash_equals((string) $config['flush_token'], (string) $_GET['token'])) {
     $cache->flush();
     bbp_send(array('ok' => true));
 }
 
+// Rate limit: 300 requests per 5 minutes per visitor address by default.
 $ip = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : 'unknown';
 if (!\BibleBrain\RateLimiter::allow($cache, md5($ip), (int) $config['rate_limit'], 300)) {
     bbp_send(array('code' => 'bbp_rate', 'message' => 'Too many requests. Please wait a few minutes.'), 429);
 }
 
+// Everything except 'ep' is passed to the core as the request's parameters.
 $query = $_GET;
 unset($query['ep']);
 
+// Run the endpoint; every failure is returned as {code: 'bbp_error', message}, with the real detail only in debug mode.
 try {
     $core = new \BibleBrain\Core($config['api_key'], null, $cache, array(
         'cache_hours'       => $config['cache_hours'],

@@ -14,6 +14,7 @@
 	var state = { lang: 'en', rest: 'demo-api/', own: false };
 
 	function $(id) { return document.getElementById(id); }
+	// Create an element with attributes and text.
 	function el(tag, attrs, text) {
 		var n = document.createElement(tag);
 		Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
@@ -29,20 +30,24 @@
 		Object.keys(extra || {}).forEach(function (k) { d.setAttribute('data-' + k, extra[k]); });
 		return d;
 	}
+	// Replace the content of a host element with a new player and mount it.
 	function put(id, node) {
 		var host = $(id);
 		host.textContent = '';
 		host.appendChild(node);
 		if (window.BBPlayers) { window.BBPlayers.mount(node); }
 	}
+	// Remove deep-link parameters from the address so demo clicks do not leave them behind.
 	function clearShareParams() {
 		try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
 	}
+	// Forget saved player selections when switching between demo data and the visitor's own proxy.
 	function forgetSelections() {
 		try {
 			Object.keys(localStorage).forEach(function (k) { if (k.indexOf('bbp_sel_') === 0) { localStorage.removeItem(k); } });
 		} catch (e) { /* storage unavailable */ }
 	}
+	// (Re)create the live demo players for the chosen language; stops any playing audio first.
 	function mountAll() {
 		if (window.BBPlayers && window.BBPlayers.stopAll) { window.BBPlayers.stopAll(); }
 		clearShareParams();
@@ -98,6 +103,7 @@
 			code: 'python main.py                      # window\npython main.py --about              # links\nexport BIBLE_BRAIN_KEY=your-key\npython main.py --list-countries\npython main.py --list-filesets --country IN --language hin\npython main.py --fileset HINDOVN2DA --type audio_drama --out ./downloads' }
 	];
 
+	// Build the install tabs (WordPress, Drupal, Joomla, HTML5, downloader).
 	function buildTabs() {
 		var tabs = $('tabs'), panels = $('panels');
 		PLATFORMS.forEach(function (p, i) {
@@ -123,6 +129,7 @@
 				if (n > -1) { e.preventDefault(); select(n); tabs.children[n].focus(); }
 			});
 		});
+		// Show one install tab.
 		function select(n) {
 			Array.prototype.forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-selected', k === n ? 'true' : 'false'); b.tabIndex = k === n ? 0 : -1; });
 			Array.prototype.forEach.call(panels.children, function (p, k) { p.hidden = k !== n; });
@@ -147,6 +154,7 @@
 		});
 	}
 
+	// Start the page: language words, install tabs, 'use my proxy' form and demo players.
 	function init() {
 		buildWords(); buildTabs(); buildOwn(); mountAll();
 	}

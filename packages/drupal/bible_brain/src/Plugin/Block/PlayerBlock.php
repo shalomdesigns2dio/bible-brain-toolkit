@@ -16,8 +16,10 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
   admin_label: new TranslatableMarkup('Bible Brain player'),
   category: new TranslatableMarkup('Bible Brain'),
 )]
+/** Block that places a Bible reader, audio or video player on any page region. */
 class PlayerBlock extends BlockBase {
 
+  /** Default block settings. */
   public function defaultConfiguration() {
     return [
       'player' => 'audio',
@@ -35,6 +37,7 @@ class PlayerBlock extends BlockBase {
     ];
   }
 
+  /** Block settings form. */
   public function blockForm($form, FormStateInterface $form_state) {
     $c = $this->configuration;
     $tri = [
@@ -62,12 +65,14 @@ class PlayerBlock extends BlockBase {
     return $form;
   }
 
+  /** Save block settings. */
   public function blockSubmit($form, FormStateInterface $form_state) {
     foreach (array_keys($this->defaultConfiguration()) as $key) {
       $this->configuration[$key] = $form_state->getValue($key);
     }
   }
 
+  /** Render the player element. */
   public function build() {
     $c = $this->configuration;
     return BibleBrainService::playerElement([

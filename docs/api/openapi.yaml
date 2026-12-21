@@ -1,0 +1,356 @@
+openapi: 3.1.0
+info:
+  title: Bible Brain Toolkit proxy API
+  version: 1.1.0
+  summary: The small read-only HTTP interface that every Bible Brain Toolkit player talks to.
+  description: |
+    The players never call Bible Brain directly. They call a **proxy** that you run (WordPress plugin, Drupal module, Joomla plugin
+    or the standalone `bbp-proxy.php`). The proxy holds the secret API key, checks the input, calls Bible Brain (DBP v4), trims the
+    answer and caches it.
+
+    All four implementations answer the same eight data endpoints with the same JSON. Only the address differs; see the
+    `servers` list and the "Address styles" section of `docs/api/proxy-api.md`.
+
+    This is an unofficial community project of Shalom Design S2dio (SDS). It is not published or supported by Faith Comes By
+    Hearing. Bible Brain is a project of Faith Comes By Hearing.
+  license:
+    name: GPL-2.0-or-later
+    identifier: GPL-2.0-or-later
+  contact:
+    name: Shalom Design S2dio (SDS)
+    url: https://www.shalomdesigns2dio.com/bible-brain-toolkit/
+servers:
+  - url: https://{host}/wp-json/bible-brain-players/v1
+    description: WordPress plugin (endpoint is a path segment)
+    variables: { host: { default: example.org } }
+  - url: https://{host}/bible-brain/api
+    description: Drupal module (endpoint is a path segment)
+    variables: { host: { default: example.org } }
+  - url: https://{host}/bible/bbp-proxy.php
+    description: Standalone proxy. The endpoint is the query parameter `ep` (see the note on each path).
+    variables: { host: { default: example.org } }
+tags:
+  - name: Catalog
+    description: What exists - countries, languages, versions, books.
+  - name: Content
+    description: Chapter text, audio, verse timings and video clips.
+  - name: Operations
+    description: Health and cache control (standalone proxy only).
+paths:
+  /countries:
+    get:
+      tags: [Catalog]
+      operationId: getCountries
+      summary: Countries that have Bible content
+      description: Sorted by name. Cached on the server for 7 days. Standalone form `bbp-proxy.php?ep=countries`.
+      responses:
+        '200':
+          description: The country list.
+          headers: { Cache-Control: { $ref: '#/components/headers/CacheControl' } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Countries' }
+              example: { countries: [ { code: IN, name: India }, { code: NP, name: Nepal } ] }
+        default: { $ref: '#/components/responses/Error' }
+  /catalog:
+    get:
+      tags: [Catalog]
+      operationId: getCatalog
+      summary: Languages, versions and editions in a country
+      description: |
+        Groups Bible versions by language and lists the filesets (editions) that match the media type. Filesets are ordered so the
+        most complete edition (complete Bible, then New Testament, then Old Testament) comes first. Standalone form
+        `bbp-proxy.php?ep=catalog&country=IN&media=audio`.
+      parameters:
+        - { name: country, in: query, required: true, schema: { type: string, pattern: '^[A-Za-z]{2}$' }, description: Two-letter ISO country code, for example IN. }
+        - { name: media, in: query, required: true, schema: { type: string, enum: [text, audio, video] } }
+      responses:
+        '200':
+          description: The catalog. An empty `languages` list means nothing is available for that country and media type.
+          headers: { Cache-Control: { $ref: '#/components/headers/CacheControl' } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Catalog' }
+        default: { $ref: '#/components/responses/Error' }
+  /books:
+    get:
+      tags: [Catalog]
+      operationId: getBooks
+      summary: Books and chapters of a fileset
+      description: Falls back to the built-in 66-book canon when Bible Brain returns no book list. Cached for 7 days.
+      parameters:
+        - { $ref: '#/components/parameters/Fileset' }
+        - { name: type, in: query, schema: { type: string }, description: 'Fileset type, for example text_plain or audio_drama.' }
+        - { $ref: '#/components/parameters/Asset' }
+        - { name: bible, in: query, schema: { type: string }, description: Bible id (abbreviation), used for fallbacks. }
+        - { name: size, in: query, schema: { type: string, enum: [C, NT, OT, NTP, OTP, P, S] }, description: Fileset size code, used to limit the fallback list. }
+      responses:
+        '200':
+          description: The books.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Books' }
+        default: { $ref: '#/components/responses/Error' }
+  /text:
+    get:
+      tags: [Content]
+      operationId: getText
+      summary: Verses of one chapter
+      description: Formatted text is reduced to plain text (HTML removed). Cached for the configured cache time (default 12 hours).
+      parameters:
+        - { $ref: '#/components/parameters/Fileset' }
+        - { $ref: '#/components/parameters/Book' }
+        - { $ref: '#/components/parameters/Chapter' }
+        - { name: type, in: query, required: true, schema: { type: string, enum: [text_plain, text_format] } }
+      responses:
+        '200':
+          description: The chapter.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Text' }
+        default: { $ref: '#/components/responses/Error' }
+  /audio:
+    get:
+      tags: [Content]
+      operationId: getAudio
+      summary: Signed audio links for one chapter
+      description: The links are temporary. They are cached for only 5 minutes. The browser downloads the audio directly from the links.
+      parameters:
+        - { $ref: '#/components/parameters/Fileset' }
+        - { $ref: '#/components/parameters/Book' }
+        - { $ref: '#/components/parameters/Chapter' }
+        - { name: type, in: query, schema: { type: string } }
+        - { $ref: '#/components/parameters/Asset' }
+      responses:
+        '200':
+          description: One or more audio URLs, to be played in order.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Audio' }
+        default: { $ref: '#/components/responses/Error' }
+  /timestamps:
+    get:
+      tags: [Content]
+      operationId: getTimestamps
+      summary: Verse start times for a chapter
+      description: Used for verse highlighting while audio plays. The list is empty when the version has no timing data. Cached for 24 hours.
+      parameters:
+        - { $ref: '#/components/parameters/Fileset' }
+        - { $ref: '#/components/parameters/Book' }
+        - { $ref: '#/components/parameters/Chapter' }
+      responses:
+        '200':
+          description: Verse start times in seconds.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Timestamps' }
+        default: { $ref: '#/components/responses/Error' }
+  /video:
+    get:
+      tags: [Content]
+      operationId: getVideo
+      summary: Clips of a video fileset
+      description: Streaming links are temporary and cached for 5 minutes. Links may be HLS (`.m3u8`) streams.
+      parameters:
+        - { $ref: '#/components/parameters/Fileset' }
+        - { $ref: '#/components/parameters/Asset' }
+      responses:
+        '200':
+          description: The clip list.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Video' }
+        default: { $ref: '#/components/responses/Error' }
+  /copyright:
+    get:
+      tags: [Content]
+      operationId: getCopyright
+      summary: Copyright line of a Bible version
+      description: Players show this line under the content. Do not remove it. Cached for 7 days.
+      parameters:
+        - { name: bible, in: query, required: true, schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,40}$' }, description: Bible id (abbreviation). }
+      responses:
+        '200':
+          description: The copyright text (plain text).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Copyright' }
+        default: { $ref: '#/components/responses/Error' }
+  /status:
+    get:
+      tags: [Operations]
+      operationId: getStatus
+      summary: Health check (standalone proxy only)
+      description: 'Standalone form `bbp-proxy.php?ep=status`. Never calls Bible Brain and never returns the key.'
+      responses:
+        '200':
+          description: The proxy runs.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Status' }
+              example: { ok: true, key_set: true, php: 8.3.0 }
+  /flush:
+    get:
+      tags: [Operations]
+      operationId: flushCache
+      summary: Clear the cache (standalone proxy only)
+      description: Works only when `flush_token` is set in `config.php` and the `token` parameter matches. Otherwise the endpoint behaves as unknown (404).
+      parameters:
+        - { name: token, in: query, required: true, schema: { type: string }, description: The configured flush token. }
+      responses:
+        '200':
+          description: Cache cleared.
+          content:
+            application/json:
+              schema: { type: object, properties: { ok: { type: boolean } } }
+        '404': { $ref: '#/components/responses/Error' }
+components:
+  headers:
+    CacheControl:
+      description: '`public, max-age=300` for catalog-type answers on the standalone proxy; `no-store` otherwise.'
+      schema: { type: string }
+  parameters:
+    Fileset:
+      name: fileset
+      in: query
+      required: true
+      description: Fileset id, for example HINDOVN2DA.
+      schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,40}$' }
+    Asset:
+      name: asset
+      in: query
+      description: Asset id of the content store, for example dbp-prod (text and audio) or dbp-vid (video).
+      schema: { type: string }
+    Book:
+      name: book
+      in: query
+      required: true
+      description: Book id (USFM), for example JHN.
+      schema: { type: string, pattern: '^[A-Za-z0-9]{1,4}$' }
+    Chapter:
+      name: chapter
+      in: query
+      required: true
+      schema: { type: integer, minimum: 1 }
+  responses:
+    Error:
+      description: |
+        Failure. The status is 400 (bad input or no API key set), 404 (unknown endpoint or no data), 429 (rate limit reached) or
+        502 (Bible Brain unreachable or returned an error), and 500 for an unexpected server error.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          example: { code: bbp_error, message: Invalid request. }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, description: 'bbp_error, or bbp_rate when the rate limit is reached; WordPress adds its own codes such as bbp_bad_request.' }
+        message: { type: string, description: A message that is safe to show to a visitor. The API key is never included. }
+    Countries:
+      type: object
+      required: [countries]
+      properties:
+        countries:
+          type: array
+          items:
+            type: object
+            required: [code, name]
+            properties: { code: { type: string }, name: { type: string } }
+    Fileset:
+      type: object
+      required: [id, type]
+      properties:
+        id: { type: string }
+        type: { type: string, description: 'For example text_plain, audio_drama, video_stream.' }
+        size: { type: string, enum: [C, NT, OT, NTP, OTP, P, S] }
+        asset: { type: string }
+        label: { type: string, description: Readable label such as "New Testament". }
+    Catalog:
+      type: object
+      required: [languages]
+      properties:
+        languages:
+          type: array
+          items:
+            type: object
+            required: [id, name, versions]
+            properties:
+              id: { type: string, description: Language code, for example hin. }
+              name: { type: string }
+              versions:
+                type: array
+                items:
+                  type: object
+                  required: [abbr, name, filesets]
+                  properties:
+                    abbr: { type: string, description: Bible id, for example HINDOV. }
+                    name: { type: string }
+                    filesets: { type: array, items: { $ref: '#/components/schemas/Fileset' } }
+    Books:
+      type: object
+      required: [books]
+      properties:
+        books:
+          type: array
+          items:
+            type: object
+            required: [id, name, chapters]
+            properties:
+              id: { type: string }
+              name: { type: string }
+              chapters: { type: array, items: { type: integer } }
+    Text:
+      type: object
+      required: [book_name, chapter, verses]
+      properties:
+        book_name: { type: string }
+        chapter: { type: integer }
+        verses:
+          type: array
+          items:
+            type: object
+            required: [n, text]
+            properties: { n: { type: string, description: 'Verse number or range, as text.' }, text: { type: string } }
+    Audio:
+      type: object
+      required: [urls]
+      properties: { urls: { type: array, items: { type: string, format: uri } } }
+    Timestamps:
+      type: object
+      required: [times]
+      properties:
+        times:
+          type: array
+          items:
+            type: object
+            required: [v, t]
+            properties: { v: { type: string }, t: { type: number, description: Start time in seconds. } }
+    Video:
+      type: object
+      required: [clips]
+      properties:
+        clips:
+          type: array
+          items:
+            type: object
+            required: [url]
+            properties:
+              url: { type: string, format: uri }
+              thumb: { type: string }
+              title: { type: string }
+              book: { type: string }
+              book_name: { type: string }
+              chapter: { type: integer }
+              vs: { type: integer }
+              ve: { type: integer }
+              duration: { type: number }
+    Copyright:
+      type: object
+      required: [copyright]
+      properties: { copyright: { type: string } }
+    Status:
+      type: object
+      required: [ok, key_set]
+      properties: { ok: { type: boolean }, key_set: { type: boolean }, php: { type: string } }

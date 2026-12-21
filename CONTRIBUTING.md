@@ -25,7 +25,7 @@ are all welcome, and you do not need to be a programmer to help.
 | `packages/*` | The installable products. Files copied from `shared/` must not be edited here |
 | `scripts/` | Build, sync and check tools |
 | `tests/` | Downloader tests, PHP proxy tests, browser tests, shared mock server (`helpers.py`) |
-| `docs/` | Documentation |
+| `docs/` | Documentation: start at the [hub](docs/README.md) |
 
 ## Workflow
 
@@ -57,6 +57,14 @@ Then open a pull request. CI runs the same checks on PHP 7.4, 8.1 and 8.3.
   `readme.txt`, the Joomla manifest, the Drupal library file and the downloader.
 - Add notes to `CHANGELOG.md`.
 - Tag the release (`git tag v1.2.0 && git push --tags`). The release workflow builds the ZIP files and publishes them.
+
+## Documentation and code comments
+
+- Put a one-line comment above every new function, method and class that says what it does. Follow [code conventions](docs/contributing/code-conventions.md).
+- Regenerate the code reference with `python scripts/build_code_reference.py` and commit the result.
+- Follow the [style guide](docs/style/documentation-style-guide.md): formal and encouraging tone, short hyphens with spaces (no long dashes), one fact in one place.
+- Record significant design choices as a [decision record](docs/adr/README.md) using the [template](docs/templates/adr-template.md).
+- `python scripts/test_all.py` checks links, anchors, test names, dashes and the OpenAPI paths.
 
 ## Reporting bugs
 Please include the platform and versions (CMS, PHP, browser), what you expected, what happened, and any message from the

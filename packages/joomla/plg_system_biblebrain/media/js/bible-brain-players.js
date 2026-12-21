@@ -21,6 +21,7 @@
 	var LOCALES = {"bn":{"rtl":false,"labels":{"country":"দেশ","language":"ভাষা","version":"অনুবাদ","recording":"সংস্করণ","book":"বই","chapter":"অধ্যায়","loading":"লোড হচ্ছে...","error":"কিছু ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।","noversions":"এই নির্বাচনের জন্য কোনো অনুবাদ পাওয়া যায়নি।","noconfig":"এই প্লেয়ারের জন্য কোনো ডিফল্ট অনুবাদ সেট করা হয়নি।","prev":"আগের","next":"পরের","smaller":"ছোট লেখা","larger":"বড় লেখা","speed":"গতি","autoplay":"পরের অধ্যায় নিজে নিজে চালান","autoclip":"পরের ক্লিপ নিজে নিজে চালান","listen":"এই অধ্যায়টি শুনুন","clips":"ক্লিপ","nowplaying":"এখন চলছে","reflect":"ভাবুন ও সাড়া দিন","share":"শেয়ার করুন","copylink":"লিংক কপি করুন","copied":"লিংক কপি হয়েছে","whatsapp":"WhatsApp","facebook":"Facebook","telegram":"Telegram","poweredby":"পবিত্র শাস্ত্রের বিষয়বস্তু Bible Brain (Faith Comes By Hearing) থেকে","chapterlabel":"অধ্যায়","play":"চালান","pause":"থামান","back":"১৫ সেকেন্ড পিছনে","forward":"১৫ সেকেন্ড সামনে","seek":"অবস্থান বেছে নিন"},"prompts":["আপনি কী শুনলেন? নিজের ভাষায় বলুন।","এই অংশ ঈশ্বর ও মানুষ সম্পর্কে আমাকে কী দেখায়?","আমি এটি নিয়ে কী করব, আর কাকে জানাব?"]},"hi":{"rtl":false,"labels":{"country":"देश","language":"भाषा","version":"अनुवाद","recording":"संस्करण","book":"पुस्तक","chapter":"अध्याय","loading":"लोड हो रहा है...","error":"कुछ गड़बड़ हो गई। कृपया फिर से प्रयास करें।","noversions":"इस चयन के लिए कोई अनुवाद नहीं मिला।","noconfig":"इस प्लेयर के लिए कोई डिफ़ॉल्ट अनुवाद सेट नहीं किया गया है।","prev":"पिछला","next":"अगला","smaller":"छोटा अक्षर","larger":"बड़ा अक्षर","speed":"गति","autoplay":"अगला अध्याय अपने-आप चलाएँ","autoclip":"अगली क्लिप अपने-आप चलाएँ","listen":"इस अध्याय को सुनें","clips":"क्लिप","nowplaying":"अब चल रहा है","reflect":"मनन करें और उत्तर दें","share":"साझा करें","copylink":"लिंक कॉपी करें","copied":"लिंक कॉपी हो गया","whatsapp":"WhatsApp","facebook":"Facebook","telegram":"Telegram","poweredby":"पवित्र शास्त्र की सामग्री Bible Brain (Faith Comes By Hearing) से","chapterlabel":"अध्याय","play":"चलाएँ","pause":"रोकें","back":"15 सेकंड पीछे","forward":"15 सेकंड आगे","seek":"स्थान चुनें"},"prompts":["आपने क्या सुना? अपने शब्दों में बताइए।","यह अंश मुझे परमेश्वर और मनुष्यों के बारे में क्या दिखाता है?","मैं इसके अनुसार क्या करूँगा, और किसे बताऊँगा?"]},"ml":{"rtl":false,"labels":{"country":"രാജ്യം","language":"ഭാഷ","version":"പരിഭാഷ","recording":"പതിപ്പ്","book":"പുസ്തകം","chapter":"അധ്യായം","loading":"ലോഡ് ചെയ്യുന്നു...","error":"എന്തോ പിശക് സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.","noversions":"ഈ തിരഞ്ഞെടുപ്പിന് പരിഭാഷകളൊന്നും കണ്ടെത്തിയില്ല.","noconfig":"ഈ പ്ലെയറിന് ഡിഫോൾട്ട് പരിഭാഷ സജ്ജമാക്കിയിട്ടില്ല.","prev":"മുമ്പത്തേത്","next":"അടുത്തത്","smaller":"ചെറിയ അക്ഷരം","larger":"വലിയ അക്ഷരം","speed":"വേഗത","autoplay":"അടുത്ത അധ്യായം തനിയെ പ്ലേ ചെയ്യുക","autoclip":"അടുത്ത ക്ലിപ്പ് തനിയെ പ്ലേ ചെയ്യുക","listen":"ഈ അധ്യായം കേൾക്കുക","clips":"ക്ലിപ്പുകൾ","nowplaying":"ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു","reflect":"ധ്യാനിക്കുക, പ്രതികരിക്കുക","share":"പങ്കിടുക","copylink":"ലിങ്ക് പകർത്തുക","copied":"ലിങ്ക് പകർത്തി","whatsapp":"WhatsApp","facebook":"Facebook","telegram":"Telegram","poweredby":"തിരുവെഴുത്ത് ഉള്ളടക്കം Bible Brain (Faith Comes By Hearing) നൽകിയത്","chapterlabel":"അധ്യായം","play":"പ്ലേ","pause":"നിർത്തുക","back":"15 സെക്കൻഡ് പിന്നോട്ട്","forward":"15 സെക്കൻഡ് മുന്നോട്ട്","seek":"സ്ഥാനം തിരഞ്ഞെടുക്കുക"},"prompts":["നിങ്ങൾ എന്താണ് കേട്ടത്? സ്വന്തം വാക്കുകളിൽ പറയുക.","ഈ ഭാഗം ദൈവത്തെക്കുറിച്ചും മനുഷ്യരെക്കുറിച്ചും എനിക്ക് എന്ത് കാണിച്ചുതരുന്നു?","ഞാൻ ഇതിനെക്കുറിച്ച് എന്ത് ചെയ്യും, ആരോട് പറയും?"]},"ne":{"rtl":false,"labels":{"country":"देश","language":"भाषा","version":"अनुवाद","recording":"संस्करण","book":"पुस्तक","chapter":"अध्याय","loading":"लोड हुँदैछ...","error":"केही गडबड भयो। कृपया फेरि प्रयास गर्नुहोस्।","noversions":"यो छनोटका लागि कुनै अनुवाद फेला परेन।","noconfig":"यो प्लेयरका लागि पूर्वनिर्धारित अनुवाद तोकिएको छैन।","prev":"अघिल्लो","next":"अर्को","smaller":"सानो अक्षर","larger":"ठूलो अक्षर","speed":"गति","autoplay":"अर्को अध्याय आफैँ बजाउनुहोस्","autoclip":"अर्को क्लिप आफैँ बजाउनुहोस्","listen":"यो अध्याय सुन्नुहोस्","clips":"क्लिपहरू","nowplaying":"अहिले बजिरहेको","reflect":"मनन गर्नुहोस् र प्रतिक्रिया दिनुहोस्","share":"सेयर गर्नुहोस्","copylink":"लिङ्क कपी गर्नुहोस्","copied":"लिङ्क कपी भयो","whatsapp":"WhatsApp","facebook":"Facebook","telegram":"Telegram","poweredby":"पवित्र शास्त्रको सामग्री Bible Brain (Faith Comes By Hearing) बाट","chapterlabel":"अध्याय","play":"बजाउनुहोस्","pause":"रोक्नुहोस्","back":"१५ सेकेन्ड पछाडि","forward":"१५ सेकेन्ड अगाडि","seek":"स्थान छान्नुहोस्"},"prompts":["तपाईंले के सुन्नुभयो? आफ्नै शब्दमा भन्नुहोस्।","यो खण्डले मलाई परमेश्वर र मानिसहरूबारे के देखाउँछ?","म यसबारे के गर्नेछु, र कसलाई बताउनेछु?"]},"si":{"rtl":false,"labels":{"country":"රට","language":"භාෂාව","version":"පරිවර්තනය","recording":"සංස්කරණය","book":"පොත","chapter":"පරිච්ඡේදය","loading":"පූරණය වෙමින්...","error":"යම් දෝෂයක් සිදුවිය. කරුණාකර නැවත උත්සාහ කරන්න.","noversions":"මෙම තේරීම සඳහා පරිවර්තන හමු නොවීය.","noconfig":"මෙම ප්ලේයරය සඳහා පෙරනිමි පරිවර්තනයක් සකසා නැත.","prev":"කලින්","next":"ඊළඟ","smaller":"කුඩා අකුරු","larger":"විශාල අකුරු","speed":"වේගය","autoplay":"ඊළඟ පරිච්ඡේදය ස්වයංක්‍රීයව වාදනය කරන්න","autoclip":"ඊළඟ ක්ලිපය ස්වයංක්‍රීයව වාදනය කරන්න","listen":"මෙම පරිච්ඡේදය අසන්න","clips":"ක්ලිප්","nowplaying":"දැන් වාදනය වෙමින්","reflect":"මෙනෙහි කර ප්‍රතිචාර දක්වන්න","share":"බෙදාගන්න","copylink":"සබැඳිය පිටපත් කරන්න","copied":"සබැඳිය පිටපත් විය","whatsapp":"WhatsApp","facebook":"Facebook","telegram":"Telegram","poweredby":"ශුද්ධ ලියවිලි අන්තර්ගතය Bible Brain (Faith Comes By Hearing) මගින්","chapterlabel":"පරිච්ඡේදය","play":"වාදනය","pause":"විරාමය","back":"තත්පර 15ක් ආපසු","forward":"තත්පර 15ක් ඉදිරියට","seek":"ස්ථානය තෝරන්න"},"prompts":["ඔබ ඇසුවේ කුමක්ද? ඔබේම වචනවලින් කියන්න.","මෙම කොටස දෙවියන් වහන්සේ ගැනත් මිනිසුන් ගැනත් මට පෙන්වන්නේ කුමක්ද?","මම මේ ගැන කුමක් කරන්නද, කාට පවසන්නද?"]},"ur":{"rtl":true,"labels":{"country":"ملک","language":"زبان","version":"ترجمہ","recording":"ایڈیشن","book":"کتاب","chapter":"باب","loading":"لوڈ ہو رہا ہے...","error":"کچھ غلط ہو گیا۔ براہِ کرم دوبارہ کوشش کریں۔","noversions":"اس انتخاب کے لیے کوئی ترجمہ نہیں ملا۔","noconfig":"اس پلیئر کے لیے کوئی طے شدہ ترجمہ مقرر نہیں کیا گیا۔","prev":"پچھلا","next":"اگلا","smaller":"چھوٹا متن","larger":"بڑا متن","speed":"رفتار","autoplay":"اگلا باب خود بخود چلائیں","autoclip":"اگلی کلپ خود بخود چلائیں","listen":"یہ باب سنیں","clips":"کلپس","nowplaying":"اب چل رہا ہے","reflect":"غور کریں اور جواب دیں","share":"شیئر کریں","copylink":"لنک کاپی کریں","copied":"لنک کاپی ہو گیا","whatsapp":"WhatsApp","facebook":"Facebook","telegram":"Telegram","poweredby":"کلامِ مقدس کا مواد Bible Brain (Faith Comes By Hearing) کی طرف سے","chapterlabel":"باب","play":"چلائیں","pause":"روکیں","back":"15 سیکنڈ پیچھے","forward":"15 سیکنڈ آگے","seek":"مقام منتخب کریں"},"prompts":["آپ نے کیا سنا؟ اپنے الفاظ میں بتائیں۔","یہ حصہ مجھے خدا اور انسانوں کے بارے میں کیا دکھاتا ہے؟","میں اس پر کیا عمل کروں گا، اور کسے بتاؤں گا؟"]}};
 	/*BBP_LOCALES_END*/
 	var T = {};
+	// Load interface labels: English defaults, then the bundled translation for the page language, then site-supplied overrides.
 	function resetLabels(lang, overrides) {
 		Object.keys(DEFAULT_I18N).forEach(function (k) { T[k] = DEFAULT_I18N[k]; });
 		var code = String(lang || '').toLowerCase().split(/[-_]/)[0];
@@ -33,16 +34,19 @@
 		return L;
 	}
 	resetLabels('', null);
+	// Look up an interface label; falls back to the key itself.
 	function tr(k) { return T[k] || k; }
 
 	var CANON = ('GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL ' +
 		'MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV').split(' ');
+	// True for New Testament book ids (the canon list puts the 39 Old Testament books first).
 	function isNT(id) { var i = CANON.indexOf(id); return i >= 39; }
 
 	/* ------------------------------------------------------------------ */
 	/* Small helpers                                                       */
 	/* ------------------------------------------------------------------ */
 
+	// Tiny DOM builder: h('div', {class: 'x', onclick: fn, text: 't'}, [children]).
 	function h(tag, attrs, kids) {
 		var n = document.createElement(tag);
 		if (attrs) {
@@ -67,12 +71,14 @@
 	};
 
 	var memo = {};
+	// Cache one promise per endpoint and key so repeated lookups share a request; failed requests are not cached.
 	function memoGet(base, key, fn) {
 		key = base + '|' + key; /* scope the cache to one endpoint */
 		if (!memo[key]) { memo[key] = fn().catch(function (e) { delete memo[key]; throw e; }); }
 		return memo[key];
 	}
 
+	// GET a proxy endpoint with query parameters (empty values dropped); resolves the JSON or rejects with the proxy's message.
 	function apiGet(base, path, params) {
 		var qs = Object.keys(params || {}).filter(function (k) { return params[k] !== '' && params[k] != null; })
 			.map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
@@ -85,12 +91,14 @@
 		});
 	}
 
+	// Format seconds as m:ss.
 	function fmtTime(s) {
 		if (!isFinite(s) || s < 0) { return '0:00'; }
 		var m = Math.floor(s / 60), x = Math.floor(s % 60);
 		return m + ':' + (x < 10 ? '0' : '') + x;
 	}
 
+	// Detect right-to-left scripts (Arabic, Hebrew, Syriac, Thaana) in a sample string.
 	function isRtl(sample) {
 		return /[\u0590-\u08FF\u0700-\u074F\u0780-\u07BF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(sample || '');
 	}
@@ -98,6 +106,7 @@
 	// Every audio and video element the players create is tracked, so only one plays at a time and a page can stop them all
 	// (for example before it replaces a player with another one).
 	var allMedia = [];
+	// Register an audio or video element so that starting one pauses the others.
 	function trackMedia(m) {
 		allMedia.push(m);
 		m.addEventListener('play', function () {
@@ -105,10 +114,12 @@
 		});
 		return m;
 	}
+	// Pause every tracked media element (used before a page replaces a player).
 	function stopAll() {
 		allMedia.forEach(function (o) { try { o.pause(); } catch (e) { /* ignore */ } });
 	}
 
+	// Point a media element at a URL; HLS streams go through hls.js when the browser cannot play them natively.
 	function attachSource(media, url) {
 		if (media._hls) { try { media._hls.destroy(); } catch (e) { /* ignore */ } media._hls = null; }
 		var isHls = /\.m3u8(\?|$)/i.test(url);
@@ -122,6 +133,7 @@
 		}
 	}
 
+	// Show title and previous/next controls on lock screens and headsets (Media Session API), where supported.
 	function setMediaSession(title, artist, handlers) {
 		if (!('mediaSession' in navigator) || typeof window.MediaMetadata !== 'function') { return; }
 		try {
@@ -132,6 +144,7 @@
 		} catch (e) { /* unsupported */ }
 	}
 
+	// Rank how well a fileset covers a testament (0 = best, 9 = none), to choose the most suitable edition.
 	function cover(size, nt) {
 		size = (size || '').toUpperCase();
 		if (size === 'C') { return 1; }
@@ -144,6 +157,7 @@
 	/* Audio controls (big play button, 15 second skips, speed)            */
 	/* ------------------------------------------------------------------ */
 
+	// Build the audio controls (play button, 15 second skips, speed, progress bar) around an audio element.
 	function audioUI(audio) {
 		var rates = [1, 1.25, 1.5, 0.75];
 		var ri = Math.max(0, rates.indexOf(store.get('bbp_rate') || 1));
@@ -157,6 +171,7 @@
 		var dur = h('span', { class: 'bbp-time', text: '0:00' });
 		var spd = h('button', { type: 'button', class: 'bbp-speed', 'aria-label': tr('speed') });
 
+		// Apply the selected playback speed to the audio element and the speed button.
 		function applyRate() {
 			var r = rates[ri];
 			audio.defaultPlaybackRate = r;
@@ -203,6 +218,7 @@
 	/* Player                                                              */
 	/* ------------------------------------------------------------------ */
 
+	// One player instance: selectors, catalog loading, and the reader, audio or video view for the configured type.
 	function Player(root, cfg) {
 		var type = cfg.type;
 		var media = type === 'reader' ? 'text' : type;
@@ -247,6 +263,7 @@
 		root.appendChild(elBody);
 		root.appendChild(elFoot);
 
+		// Create a labelled select box and return the element with its wrapper.
 		function field(label) {
 			var s = h('select', { 'aria-label': label });
 			return { sel: s, wrap: h('label', { class: 'bbp-field' }, [h('span', { text: label }), s]) };
@@ -256,12 +273,15 @@
 		fR.wrap.hidden = true;
 		if (!cfg.selector) { elSel.hidden = true; }
 
+		// Show a status or error message under the selectors.
 		function status(msg, bad) {
 			elStatus.textContent = msg || '';
 			elStatus.className = 'bbp-status' + (bad ? ' is-error' : '');
 		}
+		// Show an error message from a rejected promise.
 		function showError(e) { status(e && e.message ? e.message : tr('error'), true); }
 
+		// Fill a select box with options and keep the wanted value when it is still available.
 		function setOpts(sel, items, val) {
 			sel.innerHTML = '';
 			items.forEach(function (it) { sel.appendChild(h('option', { value: it.value, text: it.label })); });
@@ -269,6 +289,7 @@
 			if (ok) { sel.value = val; } else if (items.length) { sel.value = items[0].value; }
 		}
 
+		// Push an analytics event (bbp_*) to window.dataLayer when the site has one.
 		function track(name, extra) {
 			var d = { event: 'bbp_' + name, bbp_player: type, bbp_country: S.country, bbp_bible: S.bible,
 				bbp_fileset: S.fileset ? S.fileset.id : '', bbp_book: S.book, bbp_chapter: S.chapter };
@@ -283,15 +304,20 @@
 			u.searchParams.set(param, [S.country, S.bible, S.fileset ? S.fileset.id : '', S.book || '', S.chapter || ''].join('.'));
 			return u.toString();
 		}
+		// Keep the address bar in step with the current choice so the page can be shared (deep link).
 		function updateUrl() { try { window.history.replaceState(null, '', shareUrl()); } catch (e) { /* ignore */ } }
 
+		// The language selected in the language box.
 		function curLang() { return langs.filter(function (l) { return l.id === fL.sel.value; })[0]; }
+		// The Bible version selected in the version box.
 		function curVersion() {
 			var L = curLang();
 			return L ? L.versions.filter(function (v) { return v.abbr === fV.sel.value; })[0] : null;
 		}
+		// Display name of the current version.
 		function versionName() { var v = curVersion(); return v ? v.name : S.bible; }
 
+		// Build the share buttons (WhatsApp, Telegram, Facebook, copy link) when sharing is on.
 		function buildShare() {
 			if (!cfg.share) { return null; }
 			var links = {};
@@ -322,6 +348,7 @@
 			};
 		}
 
+		// Build the collapsible reflection prompts (tell it back, respond, share) when reflection is on.
 		function buildReflect() {
 			if (!cfg.reflect || !cfg.prompts || !cfg.prompts.length) { return null; }
 			var ol = h('ol', { class: 'bbp-prompts' }, cfg.prompts.map(function (p) { return h('li', { text: p }); }));
@@ -329,8 +356,10 @@
 			d.addEventListener('toggle', function () { if (d.open) { track('reflect_open'); } });
 			return d;
 		}
+		// Open the reflection prompts, for example when a chapter ends.
 		function openReflect() { if (reflectEl) { reflectEl.open = true; } }
 
+		// Fetch and show the copyright line of the current version.
 		function loadCopyright() {
 			var abbr = S.bible;
 			elCopy.textContent = '';
@@ -346,7 +375,9 @@
 			var chips = h('div', { class: 'bbp-chips', role: 'group', 'aria-label': tr('chapter') });
 			nav.el = h('div', { class: 'bbp-nav' }, [h('label', { class: 'bbp-field bbp-field-book' }, [h('span', { text: tr('book') }), selBook]), chips]);
 
+			// The book currently chosen in the navigator.
 			function curBook() { return nav.books.filter(function (b) { return b.id === nav.book; })[0]; }
+			// Draw the chapter (or clip) buttons for the current book.
 			function renderChips() {
 				chips.innerHTML = '';
 				var b = curBook();
@@ -380,6 +411,7 @@
 				selBook.value = nav.book;
 				renderChips();
 			};
+			// Move to the previous or next chapter; returns false at the end of the book.
 			function step(dir) {
 				var b = curBook();
 				if (!b) { return false; }
@@ -398,6 +430,7 @@
 			return nav;
 		}
 
+		// Fetch the list of books and chapters available in the current fileset.
 		function loadBooks() {
 			var f = S.fileset;
 			var key = 'books|' + f.id + '|' + f.type;
@@ -406,6 +439,7 @@
 			}).then(function (r) { return r.books || []; });
 		}
 
+		// Build the previous/next buttons around a navigator object.
 		function navRow(nav, extra) {
 			var prev = h('button', { type: 'button', class: 'bbp-btn bbp-btn-quiet', text: tr('prev'), onclick: function () { nav.prev(); } });
 			var next = h('button', { type: 'button', class: 'bbp-btn bbp-btn-quiet', text: tr('next'), onclick: function () { nav.next(); } });
@@ -424,6 +458,7 @@
 			var autoOn = true, pendingPlay = false, lAudio = null, times = [], verseEls = {};
 			var nav = BookNav(function (user) { load(user); });
 
+			// Apply and remember the reader text size.
 			function applyFs() { textEl.style.fontSize = fs + '%'; store.set('bbp_fs', fs); }
 			var smaller = h('button', { type: 'button', class: 'bbp-btn bbp-btn-quiet', 'aria-label': tr('smaller'), text: 'A-', onclick: function () { fs = Math.max(80, fs - 10); applyFs(); } });
 			var larger = h('button', { type: 'button', class: 'bbp-btn bbp-btn-quiet', 'aria-label': tr('larger'), text: 'A+', onclick: function () { fs = Math.min(220, fs + 10); applyFs(); } });
@@ -434,11 +469,13 @@
 			elBody.innerHTML = '';
 			[nav.el, navRow(nav, [smaller, larger]), listenEl, headEl, textEl, reflectEl, shareCtl ? shareCtl.el : null].forEach(function (n) { if (n) { elBody.appendChild(n); } });
 
+			// Stop the listen-along audio and forget its verse timings.
 			function stopAudio() {
 				if (lAudio) { try { lAudio.pause(); } catch (e) { /* ignore */ } if (lAudio._hls) { lAudio._hls.destroy(); } lAudio = null; }
 				times = [];
 			}
 
+			// Mark the verse that is being read aloud, using the verse timings.
 			function highlight() {
 				if (!lAudio || !times.length) { return; }
 				var t = lAudio.currentTime, v = null, i;
@@ -446,6 +483,7 @@
 				Object.keys(verseEls).forEach(function (k) { verseEls[k].classList.toggle('is-now', k === v); });
 			}
 
+			// Create the listen-along audio for the current chapter and wire verse highlighting to it.
 			function buildListen(urls, f, tok) {
 				if (tok !== token) { return; }
 				lAudio = trackMedia(new Audio());
@@ -472,6 +510,7 @@
 				}).catch(function () { /* karaoke is optional */ });
 			}
 
+			// Find audio for the current chapter and set up the listen-along player, if switched on.
 			function setupListen(tok) {
 				stopAudio();
 				listenEl.innerHTML = '';
@@ -493,6 +532,7 @@
 				}).catch(function () { /* listening is a bonus */ });
 			}
 
+			// Draw a chapter of text with verse numbers and tappable verses.
 			function render(r) {
 				textEl.innerHTML = '';
 				verseEls = {};
@@ -514,6 +554,7 @@
 				textEl.classList.toggle('is-rtl', rtl);
 			}
 
+			// Load the current chapter text, then its audio and copyright. 'user' is true when a person caused the change.
 			function load(user) {
 				var tok = ++token;
 				S.book = nav.book; S.chapter = nav.chapter;
@@ -567,8 +608,10 @@
 			[nav.el, card, navRow(nav), h('label', { class: 'bbp-check' }, [chk, h('span', { text: tr('autoplay') })]), reflectEl, shareCtl ? shareCtl.el : null]
 				.forEach(function (n) { if (n) { elBody.appendChild(n); } });
 
+			// Start playback, ignoring the browser's autoplay refusal.
 			function playNow() { var p = audio.play(); if (p && p.catch) { p.catch(function () {}); } }
 
+			// Load the audio of the current chapter and, when asked, start playing.
 			function load(autoplay) {
 				var tok = ++token;
 				S.book = nav.book; S.chapter = nav.chapter;
@@ -640,6 +683,7 @@
 				h('label', { class: 'bbp-check' }, [chk, h('span', { text: tr('autoclip') })]), reflectEl, shareCtl ? shareCtl.el : null]
 				.forEach(function (n) { if (n) { elBody.appendChild(n); } });
 
+			// Readable title for a video clip (title, or book and verse range).
 			function clipLabel(c, i) {
 				if (c.title) { return c.title; }
 				if (c.book_name) {
@@ -650,6 +694,7 @@
 				return tr('clips') + ' ' + (i + 1);
 			}
 
+			// Draw the clip list, filtered by the selected book.
 			function renderGrid() {
 				grid.innerHTML = '';
 				clips.forEach(function (c, i) {
@@ -665,12 +710,14 @@
 				});
 			}
 
+			// Play one clip; the next clip follows automatically when that option is on.
 			function playClip(i, autoplay) {
 				var c = clips[i];
 				if (!c) { return; }
 				idx = i;
 				S.book = c.book || ''; S.chapter = i + 1;
 				vid.poster = c.thumb || '';
+				vid.setAttribute('aria-label', clipLabel(c, i)); // an accessible name for screen readers (WCAG 4.1.2)
 				attachSource(vid, c.url);
 				if (autoplay) { var p = vid.play(); if (p && p.catch) { p.catch(function () {}); } }
 				var label = clipLabel(c, i) + ' - ' + versionName();
@@ -702,6 +749,7 @@
 				if (first > -1) { playClip(first, false); }
 			});
 
+			// Fetch the clip list of the current video fileset.
 			function fetchClips() {
 				var f = S.fileset;
 				return apiGet(cfg.rest, 'video', { fileset: f.id, asset: f.asset }).then(function (r) { clips = r.clips || []; });
@@ -733,6 +781,7 @@
 
 		/* ---- catalog access ---- */
 		function getCountries() { return memoGet(cfg.rest, 'countries', function () { return apiGet(cfg.rest, 'countries'); }).then(function (r) { return r.countries || []; }); }
+		// Fetch the languages and versions available in a country for a media type.
 		function getCatalog(country, m) {
 			return memoGet(cfg.rest, 'cat|' + country + '|' + m, function () { return apiGet(cfg.rest, 'catalog', { country: country, media: m }); })
 				.then(function (r) { return r.languages || []; });
@@ -752,6 +801,7 @@
 			track(firstLoad ? 'ready' : 'version_select');
 			return view.select(pref).then(function () { firstLoad = false; want = {}; });
 		}
+		// Apply the chosen version: fill the edition box and load its content.
 		function loadVersion(pref) {
 			var V = curVersion();
 			if (!V) { throw new Error(tr('noversions')); }
@@ -760,12 +810,14 @@
 			fR.wrap.hidden = items.length < 2;
 			return commit(pref);
 		}
+		// Apply the chosen language: fill the version box, then load the version.
 		function loadLanguage(pref) {
 			var L = curLang();
 			if (!L) { throw new Error(tr('noversions')); }
 			setOpts(fV.sel, L.versions.map(function (v) { return { value: v.abbr, label: v.name }; }), pref.bible);
 			return loadVersion(pref);
 		}
+		// Apply the chosen country: fetch its catalog and fill the language box.
 		function loadCountry(pref) {
 			status(tr('loading'));
 			return getCatalog(S.country, media).then(function (list) {
@@ -809,11 +861,13 @@
 	/* ------------------------------------------------------------------ */
 	var uidCount = { reader: 0, audio: 0, video: 0 };
 
+	// Read a yes/true/on/1 style setting, with a default for empty values.
 	function truthy(v, d) {
 		if (v === undefined || v === null || v === '') { return d; }
 		return ['1', 'yes', 'true', 'on'].indexOf(String(v).toLowerCase()) > -1;
 	}
 
+	// Build a player configuration from data- attributes (HTML5 embed).
 	function cfgFromDataset(root) {
 		var d = root.dataset || {};
 		var m = /bbp-(reader|audio|video)/.exec(root.className || '');
@@ -830,6 +884,7 @@
 		};
 	}
 
+	// Turn one element into a player, from data-bbp JSON (CMS modules) or data- attributes.
 	function mount(root) {
 		if (!root || root.classList.contains('bbp-ready')) { return; }
 		var cfg = null;
@@ -854,6 +909,7 @@
 		Player(root, cfg);
 	}
 
+	// Find every player element on the page and mount it.
 	function boot() {
 		var nodes = document.querySelectorAll('.bbp[data-bbp], .bbp[data-type], .bbp-reader, .bbp-audio, .bbp-video');
 		Array.prototype.forEach.call(nodes, mount);

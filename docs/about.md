@@ -11,7 +11,7 @@ Developed and hosted by **[Shalom Design S2dio (SDS)](https://www.shalomdesigns2
 **AI assistance.** This is an AI-assisted ("vibe coded") project. The developer set the goals, made the decisions and checked the results;
 Claude (Anthropic), used through Claude Code, wrote most of the code, tests and documentation. Commits made with its help carry a
 `Co-Authored-By: Claude` line. The developer is accountable for what is published. AI-written code can contain mistakes, so test it on a
-staging site before you rely on it. Details: [README](../README.md#ai-assistance).
+staging site before you rely on it. Details: [README](../README.md#developer-and-ai-assistance).
 
 
 ### What you get

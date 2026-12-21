@@ -3,8 +3,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Settings page (Settings > Bible Brain Players): API key, default versions, cache and options. */
 class BBPlay_Admin {
 
+	/** Hook the settings page into the admin. */
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
@@ -12,6 +14,7 @@ class BBPlay_Admin {
 		add_action( 'admin_post_bbplay_flush', array( __CLASS__, 'handle_flush' ) );
 	}
 
+	/** Add the settings page to the Settings menu. */
 	public static function menu() {
 		add_options_page(
 			__( 'Bible Brain Players', 'bible-brain-players' ),
@@ -22,6 +25,7 @@ class BBPlay_Admin {
 		);
 	}
 
+	/** Register the saved options with their sanitising function. */
 	public static function register() {
 		register_setting(
 			'bbplay_group',
@@ -34,6 +38,7 @@ class BBPlay_Admin {
 		);
 	}
 
+	/** Load the admin styles and script on this page only. */
 	public static function assets( $hook ) {
 		if ( 'settings_page_bible-brain-players' !== $hook ) {
 			return;
@@ -58,6 +63,7 @@ class BBPlay_Admin {
 		);
 	}
 
+	/** Handle the 'clear cache' button (checks permission and nonce). */
 	public static function handle_flush() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( esc_html__( 'Not allowed.', 'bible-brain-players' ) );
@@ -68,6 +74,7 @@ class BBPlay_Admin {
 		exit;
 	}
 
+	/** Draw the default-version card for one player type. */
 	private static function card( $type, $title, $desc, $s ) {
 		$d = $s['defaults'][ $type ];
 		$n = BBPlay_Settings::OPT . '[defaults][' . $type . ']';
@@ -92,6 +99,7 @@ class BBPlay_Admin {
 		<?php
 	}
 
+	/** Draw the settings page. */
 	public static function page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;

@@ -9,6 +9,23 @@ Hosted and published by Shalom Design S2dio (SDS): website <https://www.shalomde
 
 First public repository release.
 
+### Documentation
+- Code comments: a one-line description above every function, method and class in the JavaScript player, the PHP core and wrappers, the downloader, the scripts and the demo site.
+- Code reference: `docs/api/code-reference.md` is generated from those comments by `scripts/build_code_reference.py`, and CI checks that it is up to date.
+- API and technical specifications: OpenAPI 3.1 description of the proxy, proxy API reference and JavaScript API reference (`docs/api/`).
+- Formal specifications aligned with ISO/IEC/IEEE 29148, 42010, 1016 and 29119-3 practice: requirements, architecture description, test plan, security and privacy notes (`docs/specs/`), release process (`docs/process/`).
+- Information architecture and style: documentation hub (`docs/README.md`), style guide, glossary, document templates, standards map (`docs/standards/`), operations guide, `CITATION.cff`.
+- Decision records (`docs/adr/`) and code conventions (`docs/contributing/`).
+- Documentation checks (`tests/docs/`): links, anchors, named tests, long dashes and the OpenAPI paths.
+
+### Testing and quality
+- Test analysis and report (`docs/specs/test-report.md`) against four layers of testing practice (ISO/IEC/IEEE 29119, ISO/IEC 25010 and static review, safety-critical practice in proportion, practical methods), with a testing standards map.
+- 55 new automated tests (140 in all): proxy robustness and fault injection, downloader robustness and branch tests, browser accessibility (WCAG 2.2 AA checks), script-injection safety, offline and rapid-use resilience, size and time budgets, and a PHP 7.4 syntax check.
+- Fixed: downloader ZIP entry names taken from URLs are now cleaned of `..`, separators and reserved characters.
+- Fixed: the video element has an accessible name, and the auto-play checkboxes are 24 px (WCAG 2.2 target size).
+- Hardened: the proxy HTTP client follows at most three redirects and only HTTP or HTTPS.
+- Removed unused imports.
+
 ### Changed
 - Players: only one audio or video plays at a time, and changing the language on the demo page stops the previous player (before, the replaced audio kept playing). New `BBPlayers.stopAll()` for pages that swap players.
 - Credits: developer and AI-assistance statement, and links to Bible Brain and Faith Comes By Hearing in the README, About page, demo website, notices, plugin headers and in-app About text. Shalom Design S2dio (SDS) is named as developer and host, and the notice that this is an unofficial community project, not published or supported by Faith Comes By Hearing, is back in every place it appears.

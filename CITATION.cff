@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Bible Brain Toolkit"
+version: 1.1.0
+date-released: 2026-11-19
+type: software
+license: GPL-2.0-or-later
+repository-code: "https://github.com/shalomdesigns2dio/bible-brain-toolkit"
+url: "https://www.shalomdesigns2dio.com/bible-brain-toolkit/"
+abstract: "Audio, video and text Bible players for WordPress, Drupal, Joomla and plain HTML5, built on the Bible Brain API. An unofficial community project, not published or supported by Faith Comes By Hearing."
+authors:
+  - name: "Shalom Design S2dio (SDS)"
+keywords:
+  - bible
+  - audio bible
+  - video bible
+  - scripture engagement
+  - wordpress
+  - drupal
+  - joomla

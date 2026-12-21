@@ -163,7 +163,9 @@ footer p { margin: 0 0 .6rem; font-size: .92rem; }
   var catalog = [];
   var memo = {};
 
+  // The proxy address typed by the person (empty uses the page default).
   function base() { return $('proxy').value.trim(); }
+  // GET one proxy endpoint and resolve its JSON (rejects with the proxy's message).
   function api(path, q) {
     var qs = Object.keys(q || {}).filter(function (k) { return q[k]; }).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }).join('&');
     var b = base();
@@ -175,14 +177,18 @@ footer p { margin: 0 0 .6rem; font-size: .92rem; }
       });
     });
   }
+  // Show the connection status line.
   function status(msg, cls) { var c = $('conn'); c.textContent = msg; c.className = cls || ''; }
+  // Fill a select box with options and keep the wanted value.
   function fill(sel, items, val) {
     sel.innerHTML = '';
     items.forEach(function (it) { var o = document.createElement('option'); o.value = it.v; o.textContent = it.l; sel.appendChild(o); });
     if (val && items.some(function (i) { return i.v === val; })) { sel.value = val; }
   }
+  // Media type to ask for: the reader uses text.
   function media() { return $('type').value === 'reader' ? 'text' : $('type').value; }
 
+  // Check the proxy and load the countries.
   function connect() {
     status('Connecting...');
     memo = {};
@@ -192,6 +198,7 @@ footer p { margin: 0 0 .6rem; font-size: .92rem; }
       return loadCountry();
     }).catch(function (e) { status(e.message, 'bad'); });
   }
+  // Load languages and versions for the chosen country.
   function loadCountry() {
     var key = $('country').value + '|' + media();
     status('Loading versions...');
@@ -203,12 +210,15 @@ footer p { margin: 0 0 .6rem; font-size: .92rem; }
       loadLanguage();
     }).catch(function (e) { delete memo[key]; status(e.message, 'bad'); });
   }
+  // Find an item in a list by id.
   function cur(list, id, field) { return list.filter(function (x) { return x[field] === id; })[0]; }
+  // Fill the version box for the chosen language.
   function loadLanguage() {
     var L = cur(catalog, $('language').value, 'id');
     fill($('version'), L ? L.versions.map(function (v) { return { v: v.abbr, l: v.name }; }) : [], params.get('bible'));
     loadVersion();
   }
+  // Fill the edition box for the chosen version.
   function loadVersion() {
     var L = cur(catalog, $('language').value, 'id');
     var V = L ? cur(L.versions, $('version').value, 'abbr') : null;
@@ -216,9 +226,12 @@ footer p { margin: 0 0 .6rem; font-size: .92rem; }
     render();
   }
 
+  // Escape text for use inside an HTML attribute.
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  // Turn a relative address into a full one (used in the iframe code).
   function abs(rel) { return new URL(rel, location.href).href; }
 
+  // Collect every choice in the form into one settings object.
   function settings() {
     var type = $('type').value;
     var s = { type: type, country: $('country').value, language: $('language').value, bible: $('version').value, fileset: $('edition').value };
@@ -228,6 +241,7 @@ footer p { margin: 0 0 .6rem; font-size: .92rem; }
     return s;
   }
 
+  // Build the live preview and every code snippet (HTML, iframe, WordPress, Joomla, Drupal).
   function render() {
     var s = settings();
     $('listenWrap').style.display = s.type === 'reader' ? '' : 'none';
@@ -272,6 +286,7 @@ footer p { margin: 0 0 .6rem; font-size: .92rem; }
   }
 
   var t;
+  // Wait a moment after typing, then refresh the preview.
   function later() { clearTimeout(t); t = setTimeout(render, 250); }
   $('connect').addEventListener('click', connect);
   $('type').addEventListener('change', function () { params = new URLSearchParams(); loadCountry(); });

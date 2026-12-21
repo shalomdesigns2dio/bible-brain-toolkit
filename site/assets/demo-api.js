@@ -44,14 +44,17 @@
 	var COUNTRIES = [['BD', 'Bangladesh'], ['BT', 'Bhutan'], ['IN', 'India'], ['LK', 'Sri Lanka'], ['MV', 'Maldives'], ['NP', 'Nepal'], ['PK', 'Pakistan']];
 	var VERSION = 'DEMOKJV';
 
+	// Resolve a file next to this script, so the demo works under any path.
 	function base(file) {
 		var s = document.currentScript || document.querySelector('script[src*="demo-api.js"]');
 		var src = s ? s.getAttribute('src') : 'assets/demo-api.js';
 		return src.replace(/assets\/demo-api\.js.*$/, '') + file;
 	}
 	var canMp4 = (function () { try { return !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"'); } catch (e) { return true; } })();
+	// Address of a demo video clip (MP4, or WebM where MP4 is unsupported).
 	function clip(n) { return base('media/demo-clip-' + n + (canMp4 ? '.mp4' : '.webm')); }
 
+	// Build the demo catalog of languages and versions for one media type.
 	function catalog(media) {
 		var fs = media === 'text' ? [{ id: 'DEMOKJV', type: 'text_plain', size: 'P', asset: 'dbp-prod', label: 'Text - sample passages' }]
 			: media === 'audio' ? [{ id: 'DEMOKJVP1DA', type: 'audio_drama', size: 'P', asset: 'dbp-prod', label: 'Audio - sample voice (computer-read)' }]
@@ -59,6 +62,7 @@
 		return { languages: [{ id: 'eng', name: 'English (demo)', versions: [{ abbr: VERSION, name: 'Sample KJV', filesets: fs }] }] };
 	}
 
+	// Return the demo answer for one proxy endpoint, in the same shape as the real proxy.
 	function answer(ep, q) {
 		switch (ep) {
 			case 'countries': return { countries: COUNTRIES.map(function (c) { return { code: c[0], name: c[1] }; }) };
@@ -86,6 +90,7 @@
 
 	var timings = null; /* real verse start times of the generated voice, loaded once from media/demo-timings.json */
 	var realFetch = window.fetch ? window.fetch.bind(window) : null;
+	// Load the verse timings that match the demo audio.
 	function loadTimings() {
 		if (!realFetch) { return Promise.resolve(); }
 		return realFetch(base('media/demo-timings.json')).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { timings = j; }, function () { /* fall back to even steps */ });

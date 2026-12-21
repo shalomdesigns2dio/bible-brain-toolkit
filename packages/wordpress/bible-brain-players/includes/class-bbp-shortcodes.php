@@ -3,10 +3,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** The [bb_reader], [bb_audio] and [bb_video] shortcodes. */
 class BBPlay_Shortcodes {
 
 	private static $counter = array();
 
+	/** Register the three shortcodes and the assets. */
 	public static function init() {
 		add_shortcode( 'bb_reader', array( __CLASS__, 'reader' ) );
 		add_shortcode( 'bb_audio', array( __CLASS__, 'audio' ) );
@@ -14,6 +16,7 @@ class BBPlay_Shortcodes {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
 	}
 
+	/** Register the player script and styles (loaded only on pages that use a shortcode). */
 	public static function register_assets() {
 		wp_register_style( 'bbplay-frontend', BBPLAY_URL . 'assets/css/frontend.css', array(), BBPLAY_VERSION );
 
@@ -27,6 +30,7 @@ class BBPlay_Shortcodes {
 		wp_localize_script( 'bbplay-frontend', 'BBP_I18N', self::strings() );
 	}
 
+	/** Translated interface labels passed to the player. */
 	private static function strings() {
 		return array(
 			'country'      => __( 'Country', 'bible-brain-players' ),
@@ -66,18 +70,22 @@ class BBPlay_Shortcodes {
 		);
 	}
 
+	/** [bb_reader] - Bible text reader. */
 	public static function reader( $atts ) {
 		return self::render( 'reader', $atts );
 	}
 
+	/** [bb_audio] - audio player. */
 	public static function audio( $atts ) {
 		return self::render( 'audio', $atts );
 	}
 
+	/** [bb_video] - video player. */
 	public static function video( $atts ) {
 		return self::render( 'video', $atts );
 	}
 
+	/** Read a yes/no shortcode option with a fallback. */
 	private static function yes( $v, $fallback ) {
 		if ( '' === (string) $v ) {
 			return (bool) $fallback;
@@ -85,6 +93,7 @@ class BBPlay_Shortcodes {
 		return in_array( strtolower( (string) $v ), array( '1', 'yes', 'true', 'on' ), true );
 	}
 
+	/** Build the player's HTML element and its data-bbp configuration. */
 	private static function render( $type, $atts ) {
 		$s    = BBPlay_Settings::get();
 		$atts = shortcode_atts(

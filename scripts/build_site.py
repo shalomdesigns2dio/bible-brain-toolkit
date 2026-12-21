@@ -3,7 +3,7 @@
 
 Copies the shared player JS/CSS into site/assets and derives site/generator.html (the embed code generator wired to the demo
 API). The rest of site/ (index.html, assets/site.js, assets/demo-api.js, media/) is hand-written and committed."""
-import os, shutil, sys
+import os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -22,6 +22,7 @@ NAV = ('<a href="./#try">Read and watch</a>\n      <a href="./#install">Add to y
 
 
 def generator():
+    """Derive site/generator.html from shared/generator.html: demo proxy address, demo banner, site navigation."""
     s = open(os.path.join(ROOT, "shared", "generator.html"), encoding="utf-8").read()
     for needle in ('value="bbp-proxy.php?ep="', "<h1>Embed code generator</h1>", "</head>", "<!--site-nav-->",
                    '<a class="brand" href="https://www.shalomdesigns2dio.com/bible-brain-toolkit/">'):
@@ -36,6 +37,7 @@ def generator():
 
 
 def iframe():
+    """Derive site/iframe.html (the iframe helper) with the demo API shim added."""
     s = open(os.path.join(ROOT, "packages", "html5-embed", "iframe.html"), encoding="utf-8").read()
     if s.count("</head>") != 1:
         sys.exit("iframe.html changed: cannot find </head> exactly once")
@@ -47,6 +49,7 @@ MEDIA = ["site/media/demo-john-3.mp3", "site/media/demo-psalm-23.mp3", "site/med
 
 
 def main():
+    """Copy the shared player files into site/ and write the derived pages (or only check them with --check)."""
     check = "--check" in sys.argv
     bad = []
     missing = [m for m in MEDIA if not os.path.isfile(os.path.join(ROOT, m))]

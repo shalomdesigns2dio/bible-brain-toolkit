@@ -1,5 +1,5 @@
 """Tests for the Bible Brain Downloader (logic and CLI). Run: python -m unittest discover tests/downloader -v"""
-import io, os, shutil, subprocess, sys, tempfile, threading, unittest, zipfile
+import os, shutil, subprocess, sys, tempfile, threading, unittest, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))

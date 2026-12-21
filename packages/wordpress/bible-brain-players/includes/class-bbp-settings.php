@@ -3,10 +3,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Reads and cleans the plugin options (stored in one option, bbplay_settings). */
 class BBPlay_Settings {
 
 	const OPT = 'bbplay_settings';
 
+	/** Empty default selection for a player. */
 	public static function blank_default() {
 		return array(
 			'country'  => '',
@@ -16,6 +18,7 @@ class BBPlay_Settings {
 		);
 	}
 
+	/** All settings with their default values. */
 	public static function defaults() {
 		return array(
 			'api_key'           => '',
@@ -36,6 +39,7 @@ class BBPlay_Settings {
 		);
 	}
 
+	/** One setting (or all) with defaults filled in. */
 	public static function get( $key = null ) {
 		$saved = get_option( self::OPT, array() );
 		if ( ! is_array( $saved ) ) {
@@ -48,10 +52,12 @@ class BBPlay_Settings {
 		return isset( $opts[ $key ] ) ? $opts[ $key ] : null;
 	}
 
+	/** Keep only safe id characters. */
 	private static function clean_id( $v, $max = 24 ) {
 		return substr( preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $v ), 0, $max );
 	}
 
+	/** Validate settings before they are saved. */
 	public static function sanitize( $in ) {
 		$in  = is_array( $in ) ? $in : array();
 		$old = self::get();

@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class BBPlay_Canon {
 
+	/** All 66 books: id => [name, chapter count]. */
 	public static function all() {
 		return array(
 			'GEN' => array( 'Genesis', 50 ),
@@ -80,12 +81,14 @@ class BBPlay_Canon {
 		);
 	}
 
+	/** English name of a book id. */
 	public static function name( $id ) {
 		$all = self::all();
 		$id  = strtoupper( (string) $id );
 		return isset( $all[ $id ] ) ? $all[ $id ][0] : $id;
 	}
 
+	/** True for New Testament book ids. */
 	public static function is_nt( $id ) {
 		$ids = array_keys( self::all() );
 		$pos = array_search( strtoupper( (string) $id ), $ids, true );

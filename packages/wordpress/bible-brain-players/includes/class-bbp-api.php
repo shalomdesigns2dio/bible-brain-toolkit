@@ -11,14 +11,17 @@ class BBPlay_API {
 
 	const BASE = 'https://4.dbt.io/api';
 
+	/** The saved API key (never printed on public pages). */
 	public static function key() {
 		return trim( (string) BBPlay_Settings::get( 'api_key' ) );
 	}
 
+	/** Cache lifetime in seconds, from the settings page. */
 	private static function ttl() {
 		return max( 1, (int) BBPlay_Settings::get( 'cache_hours' ) ) * HOUR_IN_SECONDS;
 	}
 
+	/** Delete every cached Bible Brain answer (transients). */
 	public static function flush() {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -123,6 +126,7 @@ class BBPlay_API {
 	/* Countries                                                           */
 	/* ------------------------------------------------------------------ */
 
+	/** Countries that have Bible content, cached. */
 	public static function countries() {
 		$ck  = 'bbplay_countries';
 		$hit = get_transient( $ck );
@@ -167,6 +171,7 @@ class BBPlay_API {
 	/* Catalog: country -> languages -> versions -> filesets               */
 	/* ------------------------------------------------------------------ */
 
+	/** Translated label for a fileset size code. */
 	private static function size_label( $size ) {
 		$map = array(
 			'C'   => __( 'Complete Bible', 'bible-brain-players' ),
@@ -181,12 +186,14 @@ class BBPlay_API {
 		return isset( $map[ $size ] ) ? $map[ $size ] : ( '' !== $size ? $size : __( 'Full set', 'bible-brain-players' ) );
 	}
 
+	/** Sort rank of a fileset size so complete editions come first. */
 	private static function size_rank( $size ) {
 		$rank = array( 'C' => 0, 'NT' => 1, 'OT' => 2, 'NTP' => 3, 'OTP' => 4, 'P' => 5, 'S' => 6 );
 		$size = strtoupper( (string) $size );
 		return isset( $rank[ $size ] ) ? $rank[ $size ] : 9;
 	}
 
+	/** Fileset types that suit a media request. */
 	private static function accepted_types( $media, $have ) {
 		if ( 'text' === $media ) {
 			$pref = array( 'text_plain' );
@@ -206,6 +213,7 @@ class BBPlay_API {
 		return $alt;
 	}
 
+	/** Flatten the API's nested fileset lists. */
 	private static function collect_filesets( $raw ) {
 		$flat = array();
 		if ( ! is_array( $raw ) ) {
@@ -236,6 +244,7 @@ class BBPlay_API {
 		return $flat;
 	}
 
+	/** Keep only filesets that match the media type. */
 	private static function filter_filesets( $raw, $media ) {
 		$flat  = self::collect_filesets( $raw );
 		$types = array_unique( wp_list_pluck( $flat, 'type' ) );
@@ -272,6 +281,7 @@ class BBPlay_API {
 		return $out;
 	}
 
+	/** Languages, versions and editions in a country for text, audio or video. */
 	public static function catalog( $country, $media ) {
 		$ck  = 'bbplay_cat_' . md5( $country . '|' . $media );
 		$hit = get_transient( $ck );
@@ -357,6 +367,7 @@ class BBPlay_API {
 	/* Books                                                               */
 	/* ------------------------------------------------------------------ */
 
+	/** Turn API book rows into id, name and chapters. */
 	private static function normalize_books( $rows ) {
 		$books = array();
 		if ( ! is_array( $rows ) ) {
@@ -397,6 +408,7 @@ class BBPlay_API {
 		return $books;
 	}
 
+	/** Books and chapters of a fileset, with the built-in canon as a fallback. */
 	public static function books( $fileset, $type, $asset, $bible, $size ) {
 		$ttl   = WEEK_IN_SECONDS;
 		$books = array();
@@ -421,6 +433,7 @@ class BBPlay_API {
 	/* Content                                                             */
 	/* ------------------------------------------------------------------ */
 
+	/** Verses of one chapter. */
 	public static function text( $fileset, $book, $chapter, $type ) {
 		$r = self::request(
 			'/bibles/filesets/' . rawurlencode( $fileset ) . '/' . rawurlencode( $book ) . '/' . (int) $chapter,
@@ -459,6 +472,7 @@ class BBPlay_API {
 		);
 	}
 
+	/** Temporary signed audio links for a chapter. */
 	public static function audio( $fileset, $book, $chapter, $type, $asset ) {
 		$r = self::request(
 			'/bibles/filesets/' . rawurlencode( $fileset ) . '/' . rawurlencode( $book ) . '/' . (int) $chapter,
@@ -481,6 +495,7 @@ class BBPlay_API {
 		return array( 'urls' => $urls );
 	}
 
+	/** Clip list of a video fileset with streaming links. */
 	public static function video( $fileset, $type, $asset ) {
 		$r = self::request(
 			'/bibles/filesets/' . rawurlencode( $fileset ),
@@ -538,6 +553,7 @@ class BBPlay_API {
 		return array( 'clips' => $clips );
 	}
 
+	/** Verse start times for highlighting; empty when not available. */
 	public static function timestamps( $fileset, $book, $chapter ) {
 		$r = self::request(
 			'/timestamps/' . rawurlencode( $fileset ) . '/' . rawurlencode( $book ) . '/' . (int) $chapter,
@@ -566,6 +582,7 @@ class BBPlay_API {
 		return array( 'times' => $times );
 	}
 
+	/** Copyright line of a Bible version. */
 	public static function copyright( $bible ) {
 		$r = self::request( '/bibles/' . rawurlencode( $bible ) . '/copyright', array(), WEEK_IN_SECONDS );
 		$txt = '';
