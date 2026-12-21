@@ -17,7 +17,7 @@ jobs:
       matrix:
         php: ["7.4", "8.1", "8.3"]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -37,13 +37,14 @@ jobs:
 
   downloader-python-versions:
     name: Downloader on Python ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) no longer ships Python 3.8, so this job uses 22.04, which still does.
+    runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
         python: ["3.8", "3.10", "3.13"]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
@@ -57,7 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: checks
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
